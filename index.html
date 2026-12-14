@@ -129,7 +129,17 @@ wheelTrigger.addEventListener('keydown',event=>{if(event.key==='Enter'||event.ke
 const params=new URLSearchParams(location.search);const mode=params.get('mode')||new URLSearchParams(tg?.initDataUnsafe?.start_param||'').get('mode');if(mode==='boxes'){show('boxes-screen')}else if(usedToday()){show('limit-screen')}
 for(let i=1;i<=3;i++){const btn=document.createElement('button');btn.className='box-choice';btn.innerHTML=`<img src="assets/box-${i}.webp" alt="Коробочка ${i}"/><span>Коробочка ${i}</span>`;btn.onclick=()=>{document.querySelectorAll('.box-choice').forEach(el=>el.classList.remove('chosen'));btn.classList.add('chosen');$('box-choice-message').classList.remove('hidden');$('box-choice-message').textContent=`Ты выбрала коробочку №${i}.`};$('box-grid').appendChild(btn)}
 function back(){try{tg?.close?.()}catch(e){}}
-for(const id of ['back-1','back-2','back-3','back-limit','offer','limit-offer'])$(id).addEventListener('click',back);
+for(const id of ['back-1','back-2','back-3','back-limit'])$(id).addEventListener('click',back);
+// Open the LeadConverter deep link from the purchase CTA. The bot's /start confirmation
+// is handled by Telegram; this click is not proof of payment.
+const saleLink='https://t.me/kolesogoda2027_bot?start=bs_Lq6sAFunKN_6751107';
+function openSale(){
+  try {
+    if(tg?.openTelegramLink){tg.openTelegramLink(saleLink);return}
+  } catch(e) {}
+  window.location.href=saleLink;
+}
+for(const id of ['offer','limit-offer'])$(id).addEventListener('click',openSale);
 window.addEventListener('pageshow',event=>{if(event.persisted&&mode!=='boxes'&&usedToday())show('limit-screen')});
 window.addEventListener('storage',event=>{if(event.key==='olga-wheel-last'&&mode!=='boxes'&&usedToday())show('limit-screen')});
 
