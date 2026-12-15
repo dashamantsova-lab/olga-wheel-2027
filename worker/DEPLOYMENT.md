@@ -129,3 +129,10 @@ Added condition stage 6753280 (currently titled Условие 2) in existing fu
 Rollback: restore delay 6751113 Next step to Шаг 5 and Worker version 38c70909; leave detached condition for review or remove via normal UI recovery policy. Existing pending jobs may have been scheduled before this change; test on a fresh scenario entry. A reminder already sent before clicking cannot be recalled. A timer check and click happening simultaneously can race; this design checks immediately before dispatch, without a cross-system transaction.
 
 Production handler verified to remain origin-protected. End-to-end Telegram verification of BOTH marker branches is pending. Direct stage delivery without the new marker was previously confirmed. Tester allowlist remains @dariamants; do not claim public launch or actual payment verification.
+
+
+## All-user access enabled — 2026-12-15 11:18 UTC
+
+User explicitly requested enabling the integration for every user rather than just the tester. Removed the Production TEST_TELEGRAM_USERNAME binding via Delete & Deploy. TEST_TELEGRAM_USER_ID was not configured. Cloudflare confirms active version ef22d8c1 at 100% traffic, Ready, with message Deleted Variable binding TEST_TELEGRAM_USERNAME. Runtime vars verified: INTEGRATION_ENABLED=true, LC_CHANNEL_ID=9191346395, LC_STAGE_ID=6751115. Both encrypted API secrets and PURCHASE_DB binding remain configured. Worker source, Telegram signature/expiry checks, exact-origin CORS, SQL duplicate guards and click marker unchanged.
+
+Rollback only this access change by restoring version 3c747442 or adding TEST_TELEGRAM_USERNAME=dariamants again and deploying. Public-account Telegram smoke test and the two reminder branches still need factual verification; actual payments remain unexecuted.
