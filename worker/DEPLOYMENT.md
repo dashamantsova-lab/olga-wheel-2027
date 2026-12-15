@@ -143,3 +143,16 @@ Rollback only this access change by restoring version 3c747442 or adding TEST_TE
 User reports no response to plain /start at 14:21 Moscow in screenshot. Read-only inspection: funnel 293269 active, repeat launches enabled, no start words, default trigger 6751093 next stage Шаг 1 (6751092). Other two funnels: 226992 has no start words; 226991 has Карта and Расклад only. Thus plain /start is unassigned campaign-wide. No token, channel connection, or scenario edits have been made during diagnosis.
 
 Intended minimal fix: assign /start to existing Wheel funnel, add a channel condition at standard entry so only channel 9191346395 reaches Шаг 1, with nonmatching branch ending. No new bots, no old-funnel modifications. Rollback: remove /start start word, restore default trigger next step to Шаг 1, detach the new entry guard. Preserve direct payment stage API and reminder guard.
+
+
+## Entry investigation paused at user request
+
+Created detached channel-condition stage 6753359 (Условие 3), current channel equals Колесо года 2027 Ольги Синициной; true -> Шаг 1, false -> end. It has NOT been connected to the standard trigger. Trigger remains directly connected to Шаг 1. /start has NOT been assigned. User requested that all future LeadConverter changes be clarified first; do not change or delete even this detached stage without agreement. This supersedes the earlier entry-fix plan.
+
+## Card image recovery — 2026-12-15
+
+User reports successful bot flow but a blank Strength image. Verified card-1.webp directly loads on GitHub Pages (750x1536) and another card loads in the published app; the iOS-specific reported blank state was not reproduced. Previous code started image loading only after spin completion and had no load/error handling. Exact device/network failure remains unconfirmed.
+
+Published main commit 24a29ab864d89b7f8a6289bcf6520a7f3dd663ca. Selected card now starts loading during wheel spin; showCard reuses the in-flight/cached request. On failure one automatic retry occurs; slow or failed loading displays a status and a retry-image button. Manual retry only reloads the already selected image, never writes the game attempt or draws another card. Successful loading hides the status. Existing crop/layout preserved. Texts and purchase handler compared unchanged; daily limit and selection logic preserved. 22 tests pass, including slow response/late success, cached reuse and retry without reroll. All inline JavaScript parses.
+
+Rollback main using backup/before-card-image-loading-20261215 (previous index blob 33866badc7262f02f7d816735b57a0b8c3c4e8df). No LeadConverter or Worker changes for this fix. Fresh Telegram/iOS verification remains needed. Local browser preview server was not reachable from the remote cloud browser; do not claim that local preview was visually tested.
