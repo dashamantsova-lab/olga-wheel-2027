@@ -216,6 +216,7 @@ for(let i=1;i<=3;i++){
 }
 $('box-retry').addEventListener('click',loadBoxAccess);
 if(mode==='boxes')loadBoxAccess();
+if(mode==='boxes-preview'){show('boxes-screen');$('boxes-status').textContent='Предпросмотр оформления. Выдача прогнозов здесь отключена.';$('box-grid').classList.remove('hidden');document.querySelectorAll('.box-choice').forEach(button=>button.disabled=true);}
 function back(){try{tg?.close?.()}catch(e){}}
 for(const id of ['back-1','back-2','back-3','back-limit'])$(id).addEventListener('click',back);
 const purchaseEndpoint='https://olga-wheel-api.dashamantsova13.workers.dev/purchase';
