@@ -48,6 +48,17 @@ test('ambiguous upstream error and restart never trigger automatic resending',as
 });
 test('HTTP 200 error body is not acknowledged as success',async()=>{const old=globalThis.fetch;globalThis.fetch=async()=>new Response('{"error":"bad stage"}');try{const auth=await validateInitData(signed(),token);const r=await dispatchPurchase(auth,{...env,PURCHASE_DB:storage()});assert.equal((await r.json()).ok,false);}finally{globalThis.fetch=old;}});
 
+test('diagnostics retain status and fixed category without response secrets or profile',async()=>{
+  const old=globalThis.fetch, db=storage();
+  globalThis.fetch=async()=>new Response(JSON.stringify({status:422,error:'secret-token and private profile'}),{status:200});
+  try {
+    await dispatchPurchase(await validateInitData(signed(),token),{...env,PURCHASE_DB:db});
+    const record=await db.prepare('SELECT * FROM purchase_diagnostics').bind().first();
+    assert.equal(record.http_status,200);assert.equal(record.response_kind,'json_error');assert.equal(record.api_status,422);
+    assert.equal(/secret|profile|user_id/.test(JSON.stringify(record)),false);
+  }finally{globalThis.fetch=old;}
+});
+
 test('test username is checked only after authenticating Telegram HMAC',async()=>{
   const good=signed({user:JSON.stringify({id:1234567890123,username:'DariaMants'})});
   const e={...env,TEST_TELEGRAM_USERNAME:'dariamants',PURCHASE_DB:storage()};
@@ -59,3 +70,4 @@ test('test username is checked only after authenticating Telegram HMAC',async()=
     assert.equal(calls,1);
   }finally{globalThis.fetch=old;}
 });
+
