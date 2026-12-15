@@ -7,8 +7,8 @@
 Исходный main: `7086dfa46da6c206aab88aa834b3b1737d728d0e`.
 Резервная ветка: `backup/before-worker-integration-20261215`.
 Изменения: `integration/leadconverter-worker`. До успешного серверного теста main не менять.
-Перед заменой Worker сохранить его текущую версию/Deployment ID в Cloudflare и проверить доступность Rollback.
-При проблемах отключить INTEGRATION_ENABLED; клиент откатить отдельным revert-коммитом к резервной версии. Учесть: исходный клиент возвращает прежнюю ссылку /start. Не удалять Durable Object и его записи при откате: они защищают от дублей.
+Исходный Worker в Cloudflare: версия d3263749, 15.12.2026 00:09:37 UTC. Код Hello World сохранён как rollback-hello-world.js. После добавления привязки и переменных Cloudflare создаёт новые версии; исходный код остаётся воспроизводимым.
+При проблемах отключить INTEGRATION_ENABLED; клиент откатить отдельным revert-коммитом к резервной версии. Учесть: исходный клиент возвращает прежнюю ссылку /start. Не удалять базу D1 и её записи при откате: они защищают от дублей.
 
 ## Документация и формат API
 
@@ -16,7 +16,7 @@
 - https://docs.leadconverter.su/api-metody/bot/startfromstage
 - https://docs.leadconverter.su/faq/populyarnye-voprosy/obshie-voprosy/kak-uznat-id-kanala
 - https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app
-- https://developers.cloudflare.com/durable-objects/api/sqlite-storage-api/
+- https://developers.cloudflare.com/d1/sql-api/sql-statements/
 
 POST https://leadconverter.ru/api/v1/{TOKEN}/bot.startFromStage
 Content-Type: application/x-www-form-urlencoded
@@ -27,13 +27,13 @@ forced не передаётся: запрет/отписку не обходи�
 Документация содержит несоответствие типа bot_stage_id: integer в первом варианте и array во втором при том же описании. Используется одиночный ID согласно первому варианту; фактический формат должен быть подтверждён тестом.
 Документированный ответ startFromStage: HTTP 200, пустое тело; дополнительно обработано буквальное ok, как у bot.start. Другие ответы считаются неопределёнными до проверки фактического API.
 
-НЕ считать `6751115` подтверждённым ID шага по одному deep link. Проверить ID существующего блока в интерфейсе LeadConverter. channel_id брать в настройках подключённого @kolesogoda2027_bot, а не из числового префикса Telegram-токена.
+Подтверждено в интерфейсе taroincite.leadconverter.ru: канал «Колесо года 2027 Ольги Синициной» 9191346395, сценарий 293269, шаг 6751115 («Шаг 6»). Сохранена цена 1 999 ₽, товар «Предсказание на 2027 год», кнопка «Оплатить 1999 р.», Продамус; запуск бота после оплаты — Нет. Сценарий не изменён.
 
 ## Cloudflare
 
 Worker: olga-wheel-api, https://olga-wheel-api.dashamantsova13.workers.dev
 Код: index.mjs. Конфигурация развёртывания: wrangler.jsonc.
-Нужен SQLite Durable Object PurchaseGuard с binding PURCHASE_GUARD и миграцией v1 (new_sqlite_classes). Обычная память Worker и eventually consistent KV здесь не подходят для атомарной защиты от дублей.
+Нужен D1 olga-wheel-purchase-guard с binding PURCHASE_DB. Таблица: schema.sql. Обычная память Worker и eventually consistent KV здесь не подходят для атомарной защиты от дублей.
 Ключи пользователь вводит непосредственно в Cloudflare Settings → Variables and Secrets → Secret:
 
 - TELEGRAM_BOT_TOKEN — токен именно @kolesogoda2027_bot;
@@ -61,7 +61,7 @@ API LeadConverter не документирует ключ идемпотент�
 
 1. Войти в Cloudflare и LeadConverter, сохранить текущую версию Worker.
 2. Прочитать существующий блок; сверить 1 999 ₽ и текущую кнопку оплаты. Сценарий и платёжную ссылку не менять.
-3. Установить секреты и подтверждённые ID; развернуть Worker с Durable Object.
+3. Установить секреты и подтверждённые ID; развернуть Worker с D1.
 4. Ограничить TEST_TELEGRAM_USER_ID тестирующей Дарьи, включить обработчик.
 5. Проверить POST без валидной подписи (401), чужой Origin (403), CORS preflight (204), отсутствие секретов в ответах.
 6. Проверить кандидат index.html в Telegram с реальными initData и разрешённого GitHub Pages origin. Убедиться, что один клик отправляет существующий блок, приложение закрывается, /start отсутствует. При неожиданном ответе API скорректировать парсер по подтверждённому ответу, не печатая токен или персональные данные.
@@ -71,3 +71,6 @@ API LeadConverter не документирует ключ идемпотент�
 
 Локально: node --test worker/*.test.mjs (из корня репозитория).
 Изменяется только обработчик покупки в index.html; карты, вращение, визуальные стили, localStorage лимит, коробочки не меняются.
+
+## Выполнено в Cloudflare 15.12.2026
+Создана D1 olga-wheel-purchase-guard (64b2066c-7de0-4dc9-ab5e-aeaed9c247db), SQL schema.sql применена успешно, binding PURCHASE_DB подключён. LC_CHANNEL_ID=9191346395, LC_STAGE_ID=6751115, INTEGRATION_ENABLED=false. Запись логов отключена. Секреты не введены; тест в Telegram не выполнен.

@@ -4,13 +4,20 @@
   "main": "index.mjs",
   "compatibility_date": "2026-12-15",
   "workers_dev": true,
-  "observability": {"enabled": false},
+  "observability": {
+    "enabled": false
+  },
   "vars": {
     "INTEGRATION_ENABLED": "false",
-    "LC_CHANNEL_ID": "",
-    "LC_STAGE_ID": "",
+    "LC_CHANNEL_ID": "9191346395",
+    "LC_STAGE_ID": "6751115",
     "TEST_TELEGRAM_USER_ID": ""
   },
-  "durable_objects": {"bindings": [{"name": "PURCHASE_GUARD", "class_name": "PurchaseGuard"}]},
-  "migrations": [{"tag": "v1", "new_sqlite_classes": ["PurchaseGuard"]}]
+  "d1_databases": [
+    {
+      "binding": "PURCHASE_DB",
+      "database_name": "olga-wheel-purchase-guard",
+      "database_id": "64b2066c-7de0-4dc9-ab5e-aeaed9c247db"
+    }
+  ]
 }

@@ -49,52 +49,45 @@ export default {
     let body;
     try {const all = new Uint8Array(size);let pos=0;for(const c of chunks){all.set(c,pos);pos+=c.length;}body=JSON.parse(new TextDecoder().decode(all));} catch {return reply({ok:false,code:'body'},400);}
     if (!['offer','limit-offer'].includes(body?.source) || body?.event !== 'purchase') return reply({ok:false,code:'event'},400);
-    if (env.INTEGRATION_ENABLED !== 'true' || !env.TELEGRAM_BOT_TOKEN || !env.LEADCONVERTER_API_TOKEN || !/^\d+$/.test(env.LC_CHANNEL_ID || '') || !/^\d+$/.test(env.LC_STAGE_ID || '') || !env.PURCHASE_GUARD) return reply({ok:false,code:'unavailable'},503);
+    if (env.INTEGRATION_ENABLED !== 'true' || !env.TELEGRAM_BOT_TOKEN || !env.LEADCONVERTER_API_TOKEN || !/^\d+$/.test(env.LC_CHANNEL_ID || '') || !/^\d+$/.test(env.LC_STAGE_ID || '') || !env.PURCHASE_DB) return reply({ok:false,code:'unavailable'},503);
     let auth;
     try {auth = await validateInitData(body.initData,env.TELEGRAM_BOT_TOKEN);} catch {return reply({ok:false,code:'auth'},401);}
     if (env.TEST_TELEGRAM_USER_ID && env.TEST_TELEGRAM_USER_ID !== auth.userId) return reply({ok:false,code:'test_only'},403);
     try {
-      const id=env.PURCHASE_GUARD.idFromName(`${env.LC_CHANNEL_ID}:${env.LC_STAGE_ID}:${auth.userId}`);
-      const result=await env.PURCHASE_GUARD.get(id).fetch('https://guard/purchase',{method:'POST',body:JSON.stringify(auth)});
+      const result=await dispatchPurchase(auth,env);
       return new Response(result.body,{status:result.status,headers:{...cors,'Content-Type':'application/json','Cache-Control':'no-store'}});
     } catch {return reply({ok:false,code:'unavailable'},503);}
   }
 };
-// A single Durable Object serializes claims per subscriber and target stage.
-// A persisted claim is written BEFORE the API call. Unknown delivery is never retried.
-export class PurchaseGuard {
-  constructor(ctx,env) {this.ctx=ctx;this.env=env;}
-  async fetch(request) {
-    const auth = await request.json(); const now=Date.now();
-    const claim=await this.ctx.storage.transaction(async tx => {
-      const state = await tx.get('state') || {sessions:{},lastSuccess:0,blockedUntil:0};
-      for (const [key,item] of Object.entries(state.sessions)) if (item.expires < now) delete state.sessions[key];
-      const previous=state.sessions[auth.hash];
-      if(previous) return {status:previous.status};
-      if(state.blockedUntil > now) return {status:'unknown'};
-      if(state.lastSuccess > now - 120000) return {status:'cooldown'};
-      state.sessions[auth.hash]={status:'pending',expires:auth.expires};
-      state.blockedUntil=now+3600000;
-      await tx.put('state',state); return {status:'claimed'};
-    });
-    if (claim.status === 'sent') return json({ok:true,status:'sent',duplicate:true});
-    if (claim.status !== 'claimed') return json({ok:false,code:claim.status},409);
-    let status='unknown';
-    try {
-      const body = new URLSearchParams({user_id:auth.userId,channel_id:this.env.LC_CHANNEL_ID,bot_stage_id:this.env.LC_STAGE_ID});
-      if(this.env.LEADCONVERTER_SECRET) body.set('secret',this.env.LEADCONVERTER_SECRET);
-      const response=await fetch(`https://leadconverter.ru/api/v1/${encodeURIComponent(this.env.LEADCONVERTER_API_TOKEN)}/bot.startFromStage`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,redirect:'error',signal:AbortSignal.timeout(12000)});
-      // The stage endpoint documents HTTP 200 with an empty body; bot.start also documents "ok".
-      // No arbitrary 2xx or undocumented JSON response is treated as successful delivery.
-      const text=(await response.text()).trim();
-      if(response.status===200 && ['', 'ok', '"ok"'].includes(text)) status='sent';
-    } catch { /* Never log the request URL, token, initData or upstream exception. */ }
-    await this.ctx.storage.transaction(async tx => {
-      const state=await tx.get('state');
-      state.sessions[auth.hash]={status,expires:auth.expires};
-      if(status==='sent'){state.lastSuccess=Date.now();state.blockedUntil=0;}
-      await tx.put('state',state);
-    });
-    return status==='sent' ? json({ok:true,status:'sent'}) : json({ok:false,code:'unknown'},409);
+// Atomic SQL claims survive Worker restarts. No raw initData or user profile is stored.
+const hex = bytes => [...new Uint8Array(bytes)].map(x=>x.toString(16).padStart(2,'0')).join('');
+async function digest(text) {return hex(await crypto.subtle.digest('SHA-256',enc.encode(text)));}
+export async function dispatchPurchase(auth,env) {
+  const now=Date.now(), db=env.PURCHASE_DB;
+  const subscriber=await digest(`${env.LC_CHANNEL_ID}:${env.LC_STAGE_ID}:${auth.userId}`);
+  const key=await digest(`${subscriber}:${auth.hash}`);
+  const claim=await db.prepare(`INSERT INTO purchase_requests (request_key,subscriber_key,status,created_at,expires_at)
+    SELECT ?1,?2,'pending',?3,?4
+    WHERE NOT EXISTS (SELECT 1 FROM purchase_requests WHERE subscriber_key=?2 AND
+      ((status!='sent' AND expires_at>?3) OR created_at>?3-120000))
+    ON CONFLICT(request_key) DO NOTHING RETURNING request_key`).bind(key,subscriber,now,auth.expires+30000).first();
+  if(!claim) {
+    const previous=await db.prepare('SELECT status FROM purchase_requests WHERE request_key=?1').bind(key).first();
+    if(previous?.status==='sent') return json({ok:true,status:'sent',duplicate:true});
+    const latest=previous || await db.prepare('SELECT status FROM purchase_requests WHERE subscriber_key=?1 ORDER BY created_at DESC LIMIT 1').bind(subscriber).first();
+    return json({ok:false,code:latest?.status==='sent'?'cooldown':latest?.status||'unknown'},409);
   }
+  let status='unknown';
+  try {
+    const body=new URLSearchParams({user_id:auth.userId,channel_id:env.LC_CHANNEL_ID,bot_stage_id:env.LC_STAGE_ID});
+    if(env.LEADCONVERTER_SECRET)body.set('secret',env.LEADCONVERTER_SECRET);
+    const response=await fetch(`https://leadconverter.ru/api/v1/${encodeURIComponent(env.LEADCONVERTER_API_TOKEN)}/bot.startFromStage`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,redirect:'error',signal:AbortSignal.timeout(12000)});
+    const text=(await response.text()).trim();
+    if(response.status===200 && ['', 'ok', '"ok"'].includes(text))status='sent';
+  }catch{/* Never log outbound URL, credentials, initData or upstream exceptions. */}
+  // If this write fails, pending stays persisted and prevents a blind retry.
+  await db.prepare('UPDATE purchase_requests SET status=?1 WHERE request_key=?2').bind(status,key).run();
+  // Retain expired claims for another day; they can no longer authenticate.
+  await db.prepare('DELETE FROM purchase_requests WHERE expires_at<?1').bind(now-86400000).run().catch(()=>{});
+  return status==='sent'?json({ok:true,status:'sent'}):json({ok:false,code:'unknown'},409);
 }
