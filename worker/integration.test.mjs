@@ -30,7 +30,7 @@ function storage() {
 }
 test('concurrent clicks, reopen cooldown and restart do not duplicate API calls',async()=>{
   let calls=0;let release;const gate=new Promise(r=>release=r);const old=globalThis.fetch;
-  globalThis.fetch=async(url,options)=>{calls++;assert.equal(url,'https://leadconverter.ru/api/v1/lc-test-only/bot.startFromStage');assert.equal(options.redirect,'manual');assert.equal(options.body.get('user_id'),'1234567890123');assert.equal(options.body.get('bot_stage_id'),'654');assert.equal(options.body.get('channel_id'),'987');assert.equal(options.body.has('forced'),false);await gate;return new Response('');};
+  globalThis.fetch=async(url,options)=>{calls++;assert.equal(url,'https://leadconverter.ru/api/v1/lc-test-only/bot.startFromStage');assert.equal(options.redirect,'manual');assert.equal(options.body.get('user_id'),'1234567890123');assert.equal(options.body.get('bot_stage_id'),'654');assert.equal(options.body.get('channel_id'),'987');assert.equal(options.body.get('variable[wheel_offer_clicked]'),'1');assert.equal(options.body.has('forced'),false);await gate;return new Response('');};
   try {
     const db=storage();const e={...env,PURCHASE_DB:db};const auth=await validateInitData(signed(),token);
     const first=dispatchPurchase(auth,e);
