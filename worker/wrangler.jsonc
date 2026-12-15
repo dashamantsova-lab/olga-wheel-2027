@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "olga-wheel-api",
+  "main": "index.mjs",
+  "compatibility_date": "2026-12-15",
+  "workers_dev": true,
+  "observability": {"enabled": false},
+  "vars": {
+    "INTEGRATION_ENABLED": "false",
+    "LC_CHANNEL_ID": "",
+    "LC_STAGE_ID": "",
+    "TEST_TELEGRAM_USER_ID": ""
+  },
+  "durable_objects": {"bindings": [{"name": "PURCHASE_GUARD", "class_name": "PurchaseGuard"}]},
+  "migrations": [{"tag": "v1", "new_sqlite_classes": ["PurchaseGuard"]}]
+}

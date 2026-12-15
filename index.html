@@ -130,14 +130,43 @@ const params=new URLSearchParams(location.search);const mode=params.get('mode')|
 for(let i=1;i<=3;i++){const btn=document.createElement('button');btn.className='box-choice';btn.innerHTML=`<img src="assets/box-${i}.webp" alt="Коробочка ${i}"/><span>Коробочка ${i}</span>`;btn.onclick=()=>{document.querySelectorAll('.box-choice').forEach(el=>el.classList.remove('chosen'));btn.classList.add('chosen');$('box-choice-message').classList.remove('hidden');$('box-choice-message').textContent=`Ты выбрала коробочку №${i}.`};$('box-grid').appendChild(btn)}
 function back(){try{tg?.close?.()}catch(e){}}
 for(const id of ['back-1','back-2','back-3','back-limit'])$(id).addEventListener('click',back);
-// Open the LeadConverter deep link from the purchase CTA. The bot's /start confirmation
-// is handled by Telegram; this click is not proof of payment.
-const saleLink='https://t.me/kolesogoda2027_bot?start=bs_Lq6sAFunKN_6751115';
-function openSale(){
+const purchaseEndpoint='https://olga-wheel-api.dashamantsova13.workers.dev/purchase';
+let purchasePending=false;
+function purchaseNotice(message){
+  if(tg?.showAlert){tg.showAlert(message)}else{window.alert(message)}
+}
+async function openSale(event){
+  if(purchasePending)return;
+  if(!tg?.initData){purchaseNotice('Открой приложение из Telegram-бота, чтобы получить подробности и оплату.');return}
+  purchasePending=true;
+  const buttons=['offer','limit-offer'].map(id=>$(id));
+  buttons.forEach(button=>{button.disabled=true});
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),20000);
   try {
-    if(tg?.openTelegramLink){tg.openTelegramLink(saleLink);return}
-  } catch(e) {}
-  window.location.href=saleLink;
+    const response=await fetch(purchaseEndpoint,{
+      method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({event:'purchase',source:event.currentTarget.id,initData:tg.initData}),
+      signal:controller.signal,credentials:'omit',redirect:'error'
+    });
+    const result=await response.json();
+    if(response.ok&&result.ok===true&&result.status==='sent'){
+      tg.close();return;
+    }
+    if(result.code==='auth'){
+      purchaseNotice('Сессия истекла. Закрой приложение и открой его снова из бота.');
+    }else if(['unknown','pending'].includes(result.code)){
+      purchaseNotice('Проверь сообщения в боте: запрос мог быть выполнен. Если сообщения нет, попробуй позже.');
+    }else if(result.code==='cooldown'){
+      purchaseNotice('Подробности уже отправлены в бот. Проверь сообщения или попробуй через две минуты.');
+    }else{
+      purchaseNotice('Не удалось отправить подробности в бот. Попробуй немного позже.');
+    }
+  }catch{
+    purchaseNotice('Не удалось подтвердить отправку. Проверь сообщения в боте и подключение к интернету.');
+  }finally{
+    clearTimeout(timeout);purchasePending=false;buttons.forEach(button=>{button.disabled=false});
+  }
 }
 for(const id of ['offer','limit-offer'])$(id).addEventListener('click',openSale);
 window.addEventListener('pageshow',event=>{if(event.persisted&&mode!=='boxes'&&usedToday())show('limit-screen')});
@@ -149,3 +178,4 @@ for(let i=0;i<32;i++){const star=document.createElement('span');star.className='
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('scene-paused',document.hidden));
 
 </script></body></html>
+
