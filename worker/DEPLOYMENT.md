@@ -93,3 +93,14 @@ Refreshed the LeadConverter Secret from the campaign API settings without exposi
 Production Worker version c82765cb adds purchase_diagnostics with request hash, HTTP status, fixed response category, optional numeric JSON status, and timestamp. No upstream response body, tokens, initData, or user profiles are stored. Diagnostics expire after 48 hours. The existing unknown record has no diagnostics; a new authenticated attempt after its expiry is needed. Schema was applied in D1. 18 local tests pass. Origin-less requests still return 403. Test restriction to signed @dariamants remains enabled.
 
 Telegram delivery and the existing payment checkout have not been verified. Do not declare the integration operational or remove the tester restriction before a successful Telegram test.
+
+
+## Confirmed runtime fix — 2026-12-15 10:21 UTC
+
+Tester attempt at 10:17:52 UTC recorded null HTTP status and exception. Reproduced the root cause in Cloudflare preview without a recipient: redirect:'error' throws TypeError, requiring the fetch_redirect_error compatibility flag. The same API request using redirect:'manual' returned the expected HTTP 422 for missing recipient arguments. A nonexistent subscriber returned 404. Preview-only probes were never deployed.
+
+Changed the production outbound request to redirect:'manual'. Redirects are still not followed and are never acknowledged as success. Exception diagnostics now distinguish fixed categories timeout/type_error/exception without exception messages. All 19 tests pass, including redirect refusal and duplicate prevention. Deployed Worker version 38c70909; predecessor c82765cb remains available for rollback. Verified the protected handler still rejects origin-less requests.
+
+Because the failed attempt never made an upstream call, expired ONLY the unknown claim matching diagnostics timestamp 10:17:52 UTC (one row verified), keeping the record and diagnostics. The previous morning claim already expired. Tester must fully close and reopen Mini App for a fresh signed session; no one-hour wait needed for this confirmed pre-dispatch failure. Normal protection remains unchanged for ambiguous errors.
+
+Awaiting actual Telegram delivery confirmation after this fix; payment was not executed or changed. Keep signed tester allowlist until verification succeeds.
