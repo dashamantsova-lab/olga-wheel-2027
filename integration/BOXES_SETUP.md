@@ -1,58 +1,46 @@
-# Three gifts — secure selection and separate PDF delivery
+# Выдача через существующий рандомайзер LeadConverter
 
-## Deployment
+R2 не требуется. Полные PDF находятся только в сообщениях LeadConverter. Worker использует прежние секреты и существующую PURCHASE_DB; файлы в ней не хранятся.
 
-The additive handler is `boxes-worker-addon.js`. `worker.mjs` is the complete merged script based on the actual Cloudflare version ef22d8c1, read on 2026-12-16. Its only change to the original handler is routing `/boxes/*` before the existing origin guard. Original `/purchase` code remains byte-identical.
+## Проверенная схема
 
-1. Run `boxes-schema.sql` in the existing `PURCHASE_DB` D1 database. No purchase tables are changed. This migration is for an installation with no prior box_orders table; migrate deliberately if a previous schema was actually deployed.
-2. Activate R2 in the Cloudflare dashboard. At audit time it was inactive and requested payment details and acceptance of billing terms; this needs the account owner's participation.
-3. Create a PRIVATE bucket, e.g. `olga-wheel-guides-2027`. Keep r2.dev and custom-domain public access disabled. Add binding `BOXES_GUIDES` to the existing Worker.
-4. Upload the three original PDFs unchanged: `guides/variant-1.pdf`, `guides/variant-2.pdf`, `guides/variant-3.pdf`. Code verifies each SHA-256 before sending. No PDF belongs in GitHub or Pages.
-5. Deploy `worker.mjs` without changing current secrets or `PURCHASE_DB` binding. Existing secret `TELEGRAM_BOT_TOKEN` is reused. No new bot or Telegram webhook is created.
+Воронка 293446 «Выдача гайдов 2027 ТГ». Старт после подтверждённой оплаты → существующая группа покупателя и /boxes/activate (6755221) → существующая WebApp-кнопка (6755713) → Mini App ?mode=boxes → выбор и анимация → общая авторская обложка → «Открыть прогноз» → защищённый /boxes/deliver → bot.startFromStage, шаг 6755721 «Рандомайзер» → одна из веток:
 
-## LeadConverter — only the existing post-payment flow
+- 34% → сообщение 6755716, прикреплён файл 21630949.
+- 33% → сообщение 6755722, прикреплён файл 21630952.
+- 33% → сообщение 6755723, прикреплён файл 21630953.
 
-Verified product: «Предсказание на 2027 год», 1 999 ₽, existing successful-payment flow «Выдача гайдов 2027 ТГ», funnel 293446. Its existing group action 6755221 adds «оплатил гайд колесо года». Do not change the product, payment confirmation, subscription check or pre-purchase messages.
+Три сообщения, файлы, вероятности и пользовательские связи после них не менялись. Первое вложение скачано с разрешения владельца и побайтно сверено с исходным PDF № 1: SHA-256 e363d32db9129fd6c24e5945d555beb1aacaffa531afe7c5f97de4d0fc5cfa41. У остальных двух проверено наличие разных вложений в конструкторе; их байты повторно не скачивались.
 
-Immediately after the verified paid entry, before the gift button, add a server webhook:
+Обложка у трёх оригинальных PDF одинаковая. Поэтому показывается общая оригинальная обложка; номер выбранной коробочки не обещает конкретный вариант PDF. Документ случайно выбирает LeadConverter по новой инструкции владельца.
 
-- POST `https://olga-wheel-api.dashamantsova13.workers.dev/boxes/activate`
-- Content-Type: application/json
-- Authorization: `Bearer ({channel.token})` (existing bot-token variable, rendered SERVER SIDE by LeadConverter; never copy its value into code or logs)
-- JSON: `{"telegram_id":"{{user_id}}"}`
-- Continue only after `{ok:true,activated:true}`; otherwise retry or display a support message. Do not attach the activation to a public button or start keyword.
+## Развёртывание
 
-Existing guide-selection message must use a Telegram WebApp button, not an ordinary URL or /start link:
+1. Дополнительно выполнить integration/randomizer-schema.sql в текущей PURCHASE_DB. Это только новая таблица box_dispatch_requests.
+2. Заменить код существующего Worker содержимым integration/worker.mjs. Его исходный /purchase сохранён без изменений.
+3. Прежние TELEGRAM_BOT_TOKEN, LEADCONVERTER_API_TOKEN и LC_CHANNEL_ID используются повторно. При наличии LEADCONVERTER_SECRET он также передаётся. Новые токены, ресурсы и платные подписки не нужны.
+4. У Worker больше нет зависимости от BOXES_GUIDES/R2 и прямого вызова sendDocument для коробочек.
 
-`{"inline_keyboard":[[{"text":"🎁 Выбрать коробочку","web_app":{"url":"https://dashamantsova-lab.github.io/olga-wheel-2027/?mode=boxes"}}]]}`
+## Защита и результаты
 
-Saved in the actual LC UI on 2026-12-16: added JSON POST activation to existing action 6755221, keeping its group action and next step. Filled the previously empty reply_markup in existing action 6755713 with the WebApp button. Payment configuration was not changed. Real execution is unverified until R2 activation, file upload and end-to-end test. Variable syntax `{{user_id}}` and existing channel-token syntax were observed in the current scenario.
+Сохраняется серверная проверка Telegram initData и активации после покупки. Выбор коробочки фиксируется до анимации и не меняется. Сам выбор не отправляет сообщение. Кнопка запускает только известный шаг рандомайзера для проверенного Telegram ID и текущего LC_CHANNEL_ID. Параметры назначения от клиента не принимаются.
 
-## Contract
+Атомарный SQL-запрос блокирует второй запуск. После принятого LeadConverter запроса сохраняется accepted; повторное нажатие или новый сеанс не запускают рандомайзер заново. accepted означает принятие запуска сценария API, а не подтверждённую доставку документа Telegram. При однозначном отказе можно повторить запрос. При таймауте с неизвестным результатом автоматический повтор запрещён, чтобы не получить другой случайный PDF; сначала нужно проверить чат/историю LeadConverter.
 
-- `/boxes/status`: fresh signed Telegram initData, requires activated paid access. Restores immutable choice.
-- `/boxes/choose`: signed initData + integer choice 1/2/3. Atomic choice only, NEVER sends a PDF.
-- `/boxes/deliver`: signed initData only. Sends the server-owned variant as a Telegram document with the exact requested caption and actual signed first name. Ignores any client-provided destination/variant.
-- `/boxes/activate`: server-only bearer authentication and Telegram ID; idempotent, does not reset choice or delivery.
+В LC записываются переменные wheel_box_chosen и wheel_guide_requested. Будущая пользовательская цепочка после сообщений остаётся в LeadConverter. Команды /start и deep links для выдачи не используются; приложение закрывается после положительного ответа Worker.
 
-Only the Pages origin is allowed for browser operations. `mode=boxes` is never proof of payment. The original Telegram validation retains all parameters except hash, including signature, and rejects duplicate keys and expired sessions.
+## Проверки
 
-## Delivery and retries
+`node --test tests/*.test.mjs`: 22 проверки, включая 7 прежних клиентских. Проверены отсутствие зависимости от R2, отказ неоплаченным и поддельным данным, три коробочки, правильный ID рандомайзера, защита от второго запуска, явные ошибки, неизвестный результат, блокировка кнопки и закрытие после accepted. Telegram/LeadConverter в автоматических тестах имитируются.
 
-Atomic D1 claim prevents simultaneous sends. Confirmed delivery stores Telegram message_id and a row in `box_delivery_events` for future upsell tracking. No upsell is created.
+Реальная выдача PDF и отсутствие лишнего /start в реальном чате требуют одного нажатия «Открыть прогноз» из оплаченного Telegram-аккаунта. Без такого теста не считать сквозную интеграцию проверенной.
 
-An explicit Telegram `{ok:false}` allows retry with the same choice. A network timeout or malformed response is ambiguous: Telegram may already have sent the document. This state is held as `uncertain`, and the client asks the user to check the chat/contact Olga. It must NOT automatically resend. Telegram sendDocument has no application idempotency key, so exactly-once delivery plus blind retry after an unknown outcome cannot both be guaranteed. Review the actual chat before resolving an uncertain record: if sent, mark delivered and record its message_id; if definitely not sent, set delivery_state to retry. Never do this for other buyers without authorization.
+## Оформление и откат
 
-## Preview and verification
+Добавлен assets/gift-bow-silver.webp; заменены только банты, включая их отражения и анимированные части. Геометрия коробочек и бесплатное колесо сохранены. Тексты кнопки и инструкции изменены на «Открыть прогноз».
 
-`?mode=boxes-preview` and `boxes-preview.html` allow visual interactions without server requests, paid documents or production attempts. They expose only original first-page covers (all three source PDFs have the same author-designed cover).
+Резервная ветка backup/before-randomizer-delivery-20261216. Предыдущая активная версия Worker a6e9942e. Новая таблица при откате может остаться; она не влияет на /purchase.
 
-Run `node --test tests/client.test.mjs tests/boxes.test.mjs`. PDF-dependent backend tests require original private PDFs under `private/` or `BOXES_FIXTURE_DIR`; those tests are skipped without fixtures. Never commit fixtures. Tests use in-memory SQLite and mocked Telegram. They are not a substitute for a real Telegram/payment test.
+## Фактическое развёртывание
 
-Rollback: `backup/before-boxes-delivery-20261216`, original main commit `2e7c2b616164dfbf47bebdc56f0d7f65b6ce8895`; original Worker version ef22d8c1. Added D1 tables can remain without affecting /purchase.
-
-## Deployment observed on 2026-12-16
-
-Worker deployed as active version `a6e9942e`, source copied back from editor and compared before deployment. D1 additive schema executed successfully. An unsigned live POST to `/boxes/status` returned 401 auth. R2 is still awaiting owner billing setup; no PDFs have been uploaded to Cloudflare yet. No real Telegram delivery or paid order was tested.
-
-Mobile layout checked in published Chrome preview at 320/375/390/430px: no horizontal overflow. Physical iPhone Telegram test remains pending.
+Worker: активная версия 799514e8. Таблица box_dispatch_requests создана в существующей D1; консоль подтвердила успешное выполнение. R2 не активировалось, документы в него не загружались. Новых секретов нет. На этой итерации сценарий LeadConverter не изменялся — использован рандомайзер и сообщения, добавленные владельцем.
