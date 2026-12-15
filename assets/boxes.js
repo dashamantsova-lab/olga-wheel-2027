@@ -77,7 +77,7 @@ export function initBoxes(tg,mode){
  el('box-retry').addEventListener('click',loadAccess);el('open-forecast').addEventListener('click',deliver);
  // Preview-only animation scrubber, no server calls or entitlement changes.
  if(preview)window.addEventListener('message',event=>{
-  if(event.origin!==location.origin||event.data?.type!=='gift-preview-frame')return;
+  if(event.origin!==new URL(document.baseURI).origin||event.data?.type!=='gift-preview-frame')return;
   const ms=Number(event.data.ms);if(![0,600,1200,1800,2300,2700].includes(ms))return;
   if(ms===2700){showResult({choice:1,delivered:false});return}
   el('gift-result').classList.add('hidden');el('gift-selection').classList.remove('hidden');el('box-grid').classList.remove('hidden');
