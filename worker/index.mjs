@@ -82,13 +82,13 @@ export async function dispatchPurchase(auth,env) {
   try {
     const body=new URLSearchParams({user_id:auth.userId,channel_id:env.LC_CHANNEL_ID,bot_stage_id:env.LC_STAGE_ID});
     if(env.LEADCONVERTER_SECRET)body.set('secret',env.LEADCONVERTER_SECRET);
-    const response=await fetch(`https://leadconverter.ru/api/v1/${encodeURIComponent(env.LEADCONVERTER_API_TOKEN)}/bot.startFromStage`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,redirect:'error',signal:AbortSignal.timeout(12000)});
+    const response=await fetch(`https://leadconverter.ru/api/v1/${encodeURIComponent(env.LEADCONVERTER_API_TOKEN)}/bot.startFromStage`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,redirect:'manual',signal:AbortSignal.timeout(12000)});
     const text=(await response.text()).trim();
     httpStatus=response.status;
     responseKind=text===''?'empty':text==='ok'||text==='"ok"'?'ok':text.startsWith('<')?'html':'other';
     try {const parsed=JSON.parse(text);if(parsed && typeof parsed==='object'){responseKind=parsed.error?'json_error':'json';if(Number.isInteger(parsed.status))apiStatus=parsed.status;}} catch {}
     if(response.status===200 && ['', 'ok', '"ok"'].includes(text))status='sent';
-  }catch{/* Never log outbound URL, credentials, initData or upstream exceptions. */}
+  }catch(e){responseKind=e?.name==='TimeoutError'?'timeout':e?.name==='TypeError'?'type_error':'exception';/* Never log outbound URL, credentials, initData or upstream exceptions. */}
   // Store only status numbers and fixed categories, never response text or profiles.
   await db.prepare('INSERT OR REPLACE INTO purchase_diagnostics (request_key,http_status,response_kind,api_status,created_at) VALUES (?1,?2,?3,?4,?5)').bind(key,httpStatus,responseKind,apiStatus,now).run().catch(()=>{});
   // If this write fails, pending stays persisted and prevents a blind retry.
