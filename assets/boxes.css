@@ -3,6 +3,8 @@ body.boxes-mode{background:#dce8f3;color:#172237;color-scheme:light}
 body.boxes-mode:before{background:url('gift-studio.webp') center top/cover no-repeat;max-width:760px}
 body.boxes-mode .winter-scene,body.boxes-mode .theatre-curtain,body.boxes-mode main>.tag,body.boxes-mode main>.title,body.boxes-mode main>#subtitle{display:none!important}
 body.boxes-mode main{max-width:520px;min-height:100svh;padding:calc(28px + var(--safe-top)) 18px calc(22px + var(--safe-bottom));text-align:center}
+body.boxes-mode #wheel-screen,body.boxes-mode #reading-screen,body.boxes-mode #limit-screen{display:none!important}
+body.boxes-mode #boxes-screen.hidden{display:block!important}
 body.boxes-mode #boxes-screen{position:relative;padding-top:72px;isolation:isolate;min-height:calc(100svh - 50px)}
 .gift-decor{position:absolute;inset:-28px -18px 0;z-index:-1;pointer-events:none;overflow:hidden}
 .disco-ball{position:absolute;top:-15px;left:4%;width:83px;height:118px;object-fit:contain;filter:drop-shadow(0 8px 12px #74849c40);transform-origin:50% 0;animation:disco-sway 14s ease-in-out infinite}
@@ -66,3 +68,4 @@ body.boxes-mode .gift-choice.opening .gift-physical{filter:drop-shadow(0 16px 10
 @keyframes disco-light{0%,100%{transform:translate(0,0)}50%{transform:translate(140%,20%)}}
 @media(max-width:340px){body.boxes-mode main{padding-left:14px;padding-right:14px}body.boxes-mode #boxes-screen{padding-top:58px}.gift-brand{font-size:8px}.gift-title{font-size:33px}.gift-description{font-size:13px}body.boxes-mode .gift-stage{height:268px}.gift-choice{top:90px}.disco-ball{width:68px;height:95px}.gift-result-title{font-size:27px}.gift-decor{left:-14px;right:-14px}}
 @media(prefers-reduced-motion:reduce){.disco-ball,.tinsel-shimmer,.tinsel-fringe,.disco-light{animation:none!important}.opening .gift-bow,.opening .gift-lid,.opening .gift-glow,.opening .gift-emerging-cover,body.boxes-mode .gift-choice.opening{animation:none!important}.gift-choice,.gift-physical{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.opening .gift-bow-left,.opening .gift-bow-right{animation:none!important}}
