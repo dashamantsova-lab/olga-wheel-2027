@@ -129,6 +129,15 @@ body:before{display:none!important}
 .minor{font-family:Georgia,'Times New Roman',serif;color:#574a59;font-size:.9rem}
 .panel{background:linear-gradient(135deg,#ffffffed,#eff6fbe9);box-shadow:0 18px 34px #536c873d;border-color:#c5d3e2}
 @media(max-width:430px){.title{font-size:2.5rem}.wheel-label{font-size:16.5px}.subtitle{font-size:1rem}}
+
+/* final dimensional finish: clearer winter illumination and pearl/metal treatment */
+.wheel-holder:before{background:conic-gradient(from 8deg,#7d93aa,#fff 6%,#bdd4e5 12%,#718ba5 22%,#fffdf8 29%,#bdcbd7 35%,#819ab1 48%,#fff 57%,#7790aa 67%,#edf7ff 75%,#9db8cd 84%,#fff 90%,#718da6 100%);border:1px solid #dae7f2;box-shadow:0 3px 1px #fff,0 9px 1px #728aa2,0 14px 8px #5069845b,0 0 34px #f9ffff,inset 0 2px 3px #fff}
+.wheel-holder:after{inset:-4px;padding:12px;background:conic-gradient(from 19deg,transparent 0 16deg,#fff 27deg,#ffffffbd 31deg,transparent 43deg 160deg,#ffebcebd 178deg,transparent 196deg 285deg,#fff 298deg,transparent 313deg);animation:rim-orbit 12s linear infinite}
+.wheel-svg{filter:drop-shadow(0 4px 5px #29405b48)}
+.wheel-sparkle{font-size:20px;text-shadow:0 0 7px #fff,0 0 17px #fff,0 0 25px #ffe7bc}
+.wheel-label{paint-order:stroke;stroke:#ffffffc2;stroke-width:2.6px}
+.wheel-label--light{fill:#fffafc;stroke:#50102a;stroke-width:2.8px}
+.pointer{filter:drop-shadow(0 2px 4px #4e183b70);text-shadow:0 0 12px #fff}
 </style></head><body><div class="winter-scene" id="winter-scene" aria-hidden="true"></div><div class="theatre-curtain left" aria-hidden="true"></div><div class="theatre-curtain right" aria-hidden="true"></div><main><p class="tag">Ольга Синицина · Таро</p><h1 class="title">Колесо года<br/><span class="gold">2027</span></h1><p class="subtitle" id="subtitle">Девять сфер жизни. Один знак, который откроется тебе сегодня.</p><section id="wheel-screen"><div class="wheel-holder" id="wheel-trigger" role="button" tabindex="0" aria-label="Открыть предсказание касанием колеса" aria-disabled="false"><div class="pointer">◆</div><div class="wheel" id="wheel" role="img" aria-label="Колесо с девятью сферами жизни"></div><div class="wheel-hub" aria-hidden="true">☽</div><span class="wheel-sparkle s1" aria-hidden="true">✦</span><span class="wheel-sparkle s2" aria-hidden="true">✧</span><span class="wheel-sparkle s3" aria-hidden="true">✦</span></div><button class="btn" id="spin">Открыть предсказание</button><p class="minor">Одна бесплатная попытка в день</p><button class="btn outline" id="back-1">Назад в бот</button></section><section id="reading-screen" class="hidden"><div class="panel"><p class="tag">Твоя карта года</p><div class="result-card-frame" id="card-frame"><img id="card-image" class="result-card" alt="Карта Таро"/><div id="card-image-status" class="card-image-status hidden" role="status" aria-live="polite"><p id="card-image-message">Карта загружается…</p><button type="button" class="btn outline hidden" id="card-image-retry">Загрузить изображение</button></div></div><h2 id="card-name" class="result-title"></h2><p id="sphere-name" class="result-sphere"></p><div id="reading" class="reading"></div></div><div class="panel"><h2 class="result-title">А что ждёт тебя в остальных сферах?</h2><p class="subtitle">Полный готовый прогноз «Колесо года — 2027» по девяти сферам жизни в PDF.</p><h2 class="result-title gold">1 999 ₽</h2><button class="btn" id="offer">Оплатить расклад</button></div><button class="btn outline back" id="back-2">Назад в бот</button></section><section id="limit-screen" class="hidden"><div class="panel limit-notice"><p class="limit-moon" aria-hidden="true">☽</p><h2 class="result-title gold">На сегодня попытки закончились…</h2><p class="subtitle">Новое предсказание будет доступно завтра.</p></div><div class="panel"><h2 class="result-title">Хочешь узнать, что ждёт тебя в 2027 году?</h2><p class="subtitle">Полный готовый прогноз «Колесо года — 2027» по девяти сферам жизни в PDF.</p><h2 class="result-title gold">1 999 ₽</h2><button class="btn" id="limit-offer">Оплатить расклад</button></div><button class="btn outline back" id="back-limit">Назад в бот</button></section><section id="boxes-screen" class="hidden"><div class="panel"><p class="tag">После подтверждённой оплаты</p><h2 class="result-title gold">Выбери свою коробочку</h2><p class="subtitle">Внутри каждой — один из трёх заранее подготовленных общих прогнозов на 2027 год. Это не индивидуальный расклад.</p><img class="box-art" src="assets/boxes.webp" alt="Три волшебные коробочки"/><div class="box-grid" id="box-grid"></div><div id="box-choice-message" class="notice hidden"></div></div><button class="btn outline back" id="back-3">Назад в бот</button></section></main><script src="https://telegram.org/js/telegram-web-app.js"></script><script>
 const tg=window.Telegram?.WebApp;try{tg?.ready();tg?.expand()}catch(e){}
 const cards=[
@@ -184,6 +193,14 @@ const NS='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs,parent){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent?.appendChild(el);return el}
 const svg=svgEl('svg',{viewBox:'0 0 400 400',class:'wheel-svg','aria-hidden':'true'},wheel);
 const defs=svgEl('defs',{},svg);
+const pearl=svgEl('filter',{id:'pearl',x:'-10%',y:'-10%',width:'120%',height:'120%'},defs);
+svgEl('feTurbulence',{type:'fractalNoise',baseFrequency:'.025 .045',numOctaves:'3',seed:'11',result:'grain'},pearl);
+svgEl('feColorMatrix',{in:'grain',type:'saturate',values:'0',result:'gray'},pearl);
+svgEl('feComponentTransfer',{in:'gray',result:'frost'},pearl);
+const ring=svgEl('linearGradient',{id:'metal-ring',x1:'0%',y1:'0%',x2:'100%',y2:'95%'},defs);
+for(const [offset,color] of [['0%','#e8f1fb'],['11%','#ffffff'],['24%','#748da3'],['38%','#f6fdff'],['52%','#b6c9d8'],['68%','#fff7e6'],['80%','#708ba4'],['94%','#ffffff'],['100%','#91a8b9']])svgEl('stop',{offset,'stop-color':color},ring);
+const glint=svgEl('linearGradient',{id:'glint',x1:'0%',y1:'0%',x2:'100%',y2:'100%'},defs);
+for(const [offset,color,opacity] of [['0%','#fff','0'],['34%','#fff','.02'],['47%','#fff','.32'],['52%','#fff','.52'],['61%','#fff','.03'],['100%','#fff','0']])svgEl('stop',{offset,'stop-color':color,'stop-opacity':opacity},glint);
 const glaze=svgEl('radialGradient',{id:'glaze',cx:'32%',cy:'17%',r:'83%'},defs);
 for(const [offset,color,opacity] of [['0%','#ffffff','.38'],['35%','#ffffff','.08'],['70%','#a8bbce','.03'],['100%','#1c3350','.19']])svgEl('stop',{offset,'stop-color':color,'stop-opacity':opacity},glaze);
 const bevel=svgEl('linearGradient',{id:'bevel',x1:'0',y1:'0',x2:'.7',y2:'1'},defs);
@@ -198,8 +215,12 @@ const silverBlueShades=[
 ];
 silverBlueShades.forEach((shades,i)=>{const g=svgEl('linearGradient',{id:'seg-'+i,x1:'0%',y1:'0%',x2:'83%',y2:'100%'},defs);for(const [offset,color] of [['0%',shades[0]],['48%',shades[1]],['100%',shades[2]]])svgEl('stop',{offset,'stop-color':color},g)});
 cards.forEach((v,i)=>{const a=i*40-90,b=a+40,p=point(192,a),q=point(192,b);svgEl('path',{d:`M200 200 L${p[0]} ${p[1]} A192 192 0 0 1 ${q[0]} ${q[1]} Z`,fill:'url(#seg-'+i+')',stroke:'#f4e8d9','stroke-width':'1.8'},svg)});
-svgEl('circle',{cx:200,cy:200,r:192,fill:'url(#glaze)',stroke:'url(#bevel)','stroke-width':5},svg);
-svgEl('circle',{cx:200,cy:200,r:184,fill:'none',stroke:'#ffffffb0','stroke-width':1},svg);
+svgEl('circle',{cx:200,cy:200,r:192,fill:'url(#glaze)',stroke:'url(#metal-ring)','stroke-width':8},svg);
+svgEl('circle',{cx:200,cy:200,r:183.5,fill:'none',stroke:'#f9ead9','stroke-width':1.9},svg);
+svgEl('circle',{cx:200,cy:200,r:177,fill:'none',stroke:'#ffffffaa','stroke-width':1.1},svg);
+svgEl('circle',{cx:200,cy:200,r:191,fill:'url(#glint)',stroke:'none'},svg);
+for(let i=0;i<9;i++){let a=(i*40-90)*Math.PI/180;let x=200+192*Math.cos(a),y=200+192*Math.sin(a);svgEl('circle',{cx:x,cy:y,r:2.2,fill:'#fff6e8','fill-opacity':'.85'},svg)}
+
 cards.forEach((v,i)=>{const angle=i*40-70,[x,y]=point(128,angle),lines=labels[i],rotation=angle>90?angle-180:angle;const text=svgEl('text',{x,y,class:[1,5,7].includes(i)?'wheel-label wheel-label--light':'wheel-label',transform:`rotate(${rotation} ${x} ${y})`},svg);lines.forEach((line,j)=>{const t=svgEl('tspan',{x,y:y+(j-(lines.length-1)/2)*19},text);t.textContent=line})});
 
 function dayKey(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
