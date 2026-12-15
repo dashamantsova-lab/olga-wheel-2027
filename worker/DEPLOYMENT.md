@@ -104,3 +104,12 @@ Changed the production outbound request to redirect:'manual'. Redirects are stil
 Because the failed attempt never made an upstream call, expired ONLY the unknown claim matching diagnostics timestamp 10:17:52 UTC (one row verified), keeping the record and diagnostics. The previous morning claim already expired. Tester must fully close and reopen Mini App for a fresh signed session; no one-hour wait needed for this confirmed pre-dispatch failure. Normal protection remains unchanged for ambiguous errors.
 
 Awaiting actual Telegram delivery confirmation after this fix; payment was not executed or changed. Keep signed tester allowlist until verification succeeds.
+
+
+## Delivery confirmed; latency under investigation — 2026-12-15
+
+Tester reports message delivery with a delay. D1 confirms a new request at 10:43:44 UTC (13:43:44 Moscow), status sent, upstream HTTP 200, response category ok. This establishes successful stage dispatch after the runtime fix. Actual API duration and Telegram delivery timestamp are not recorded, so the delay cannot be attributed to a component yet. The screenshot's upper offer message is timestamped 13:20 and corresponds to stage 6751107, not the direct API target.
+
+Read-only inspection of funnel 293269 shows an existing 3-minute delay stage 6751113 in the normal offer sequence. The Mini App API directly targets stage 6751115 (full forecast/product payment), bypassing preceding stages. No separate delay was visible inside target stage; product, 1,999 RUB button, and Prodamus settings remain unchanged. Closed editor with Cancel. Do not remove the 3-minute sequence delay without a product decision; it does not establish the cause of the direct API latency.
+
+Asked tester for approximate click-to-message duration and whether Mini App closed automatically or showed a warning. Duplicate absence, closing behavior, payment checkout, and unrestricted public launch are still not fully verified. Test allowlist remains enabled.
