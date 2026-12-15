@@ -47,3 +47,15 @@ test('ambiguous upstream error and restart never trigger automatic resending',as
   try {const e={...env,PURCHASE_DB:storage()};const auth=await validateInitData(signed(),token);for(const hash of [auth.hash,auth.hash,'new-session']){const r=await dispatchPurchase({...auth,hash},e);assert.equal(r.status,409);}assert.equal(calls,1);}finally{globalThis.fetch=old;}
 });
 test('HTTP 200 error body is not acknowledged as success',async()=>{const old=globalThis.fetch;globalThis.fetch=async()=>new Response('{"error":"bad stage"}');try{const auth=await validateInitData(signed(),token);const r=await dispatchPurchase(auth,{...env,PURCHASE_DB:storage()});assert.equal((await r.json()).ok,false);}finally{globalThis.fetch=old;}});
+
+test('test username is checked only after authenticating Telegram HMAC',async()=>{
+  const good=signed({user:JSON.stringify({id:1234567890123,username:'DariaMants'})});
+  const e={...env,TEST_TELEGRAM_USERNAME:'dariamants',PURCHASE_DB:storage()};
+  const old=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;return new Response('ok');};
+  try{
+    assert.equal((await worker.fetch(request({...event,initData:signed()}),e)).status,403);
+    assert.equal((await worker.fetch(request({...event,initData:good.replace('DariaMants','otheruser')}),e)).status,401);
+    assert.equal((await worker.fetch(request({...event,initData:good}),e)).status,200);
+    assert.equal(calls,1);
+  }finally{globalThis.fetch=old;}
+});

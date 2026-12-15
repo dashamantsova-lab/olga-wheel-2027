@@ -1,6 +1,6 @@
 # «Колесо года — 2027»: интеграция LeadConverter
 
-Статус: подготовлено, локальные проверки пройдены. НЕ развёрнуто и НЕ проверено в Telegram.
+Статус: Worker развёрнут, локальные проверки пройдены. Публикация клиента и фактический тест в Telegram ещё не завершены.
 
 ## Откат
 
@@ -46,6 +46,7 @@ Worker: olga-wheel-api, https://olga-wheel-api.dashamantsova13.workers.dev
 - LC_CHANNEL_ID — подтверждённый ID подключённого канала;
 - LC_STAGE_ID — подтверждённый ID блока «Подробности и оплата»;
 - TEST_TELEGRAM_USER_ID — ID тестирующего пользователя для ограниченного запуска;
+- TEST_TELEGRAM_USERNAME — альтернатива для теста по подтверждённому подписью username (dariamants);
 - INTEGRATION_ENABLED — сначала false; true только после проверки настроек.
 
 ## Безопасность и пределы
@@ -73,4 +74,6 @@ API LeadConverter не документирует ключ идемпотент�
 Изменяется только обработчик покупки в index.html; карты, вращение, визуальные стили, localStorage лимит, коробочки не меняются.
 
 ## Выполнено в Cloudflare 15.12.2026
-Создана D1 olga-wheel-purchase-guard (64b2066c-7de0-4dc9-ab5e-aeaed9c247db), SQL schema.sql применена успешно, binding PURCHASE_DB подключён. LC_CHANNEL_ID=9191346395, LC_STAGE_ID=6751115, INTEGRATION_ENABLED=false. Запись логов отключена. Секреты не введены; тест в Telegram не выполнен.
+Создана D1 olga-wheel-purchase-guard (64b2066c-7de0-4dc9-ab5e-aeaed9c247db), SQL schema.sql применена успешно, binding PURCHASE_DB подключён. LC_CHANNEL_ID=9191346395, LC_STAGE_ID=6751115, INTEGRATION_ENABLED=false. Запись логов отключена. TELEGRAM_BOT_TOKEN и LEADCONVERTER_API_TOKEN сохранены как Secrets; дополнительный секрет в LeadConverter не установлен. Тест в Telegram ещё не выполнен.
+
+Worker опубликован из 0e5b7ec, версия Cloudflare 1b7e5dd4. Реально проверены ответы 403 без разрешённого Origin, 405 для GET с разрешённым Origin, 415 без Content-Type. Входящие персональные записи CRM для интеграции не используются; тестовая личность может проверяться по username из валидированных initData.

@@ -22,7 +22,7 @@ export async function validateInitData(raw, token, now = Date.now()) {
   if (!Number.isSafeInteger(date) || date <= 0 || date > now/1000 + 30 || now/1000 - date > MAX_AGE) throw Error('auth');
   const user = JSON.parse(p.get('user') || 'null');
   if (!Number.isSafeInteger(user?.id) || user.id <= 0 || user.is_bot) throw Error('auth');
-  return {userId: String(user.id), hash, expires: (date + MAX_AGE) * 1000};
+  return {userId: String(user.id), username: typeof user.username === 'string' ? user.username.toLowerCase() : '', hash, expires: (date + MAX_AGE) * 1000};
 }
 export default {
   async fetch(request, env) {
@@ -53,6 +53,7 @@ export default {
     let auth;
     try {auth = await validateInitData(body.initData,env.TELEGRAM_BOT_TOKEN);} catch {return reply({ok:false,code:'auth'},401);}
     if (env.TEST_TELEGRAM_USER_ID && env.TEST_TELEGRAM_USER_ID !== auth.userId) return reply({ok:false,code:'test_only'},403);
+    if (env.TEST_TELEGRAM_USERNAME && env.TEST_TELEGRAM_USERNAME.toLowerCase().replace(/^@/,'') !== auth.username) return reply({ok:false,code:'test_only'},403);
     try {
       const result=await dispatchPurchase(auth,env);
       return new Response(result.body,{status:result.status,headers:{...cors,'Content-Type':'application/json','Cache-Control':'no-store'}});
