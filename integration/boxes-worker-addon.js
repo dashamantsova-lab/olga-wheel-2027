@@ -63,7 +63,7 @@ export async function handleBoxes(request,env){
  if(!url.pathname.startsWith('/boxes/'))return null;
  const origin=request.headers.get('Origin')||'';
  if(origin&&origin!==ALLOWED_ORIGIN)return json({ok:false,error:'origin'},403);
- if(request.method==='OPTIONS')return json({},204);
+ if(request.method==='OPTIONS')return new Response(null,{status:204,headers:{'access-control-allow-origin':ALLOWED_ORIGIN,'access-control-allow-methods':'POST, OPTIONS','access-control-allow-headers':'Content-Type, Authorization','vary':'Origin'}});
  if(request.method!=='POST')return json({ok:false,error:'method'},405);
  if(!env.BOXES_DB||!env.BOXES_GUIDES||!env.BOT_TOKEN||!env.BOXES_ACTIVATION_SECRET)return json({ok:false,error:'not-configured'},503);
  let body;try{body=await request.json()}catch{return json({ok:false,error:'invalid-json'},400)}
