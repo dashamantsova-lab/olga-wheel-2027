@@ -1,0 +1,6 @@
+private/
+.env
+.env.*
+.wrangler/
+tmp/
+*.pdf

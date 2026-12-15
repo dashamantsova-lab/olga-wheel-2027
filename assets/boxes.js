@@ -21,6 +21,7 @@ export function initBoxes(tg,mode){
   el('open-forecast').disabled=false;el('open-forecast').textContent='Открыть разбор';
   el('box-retry').classList.add('hidden');message(delivered?'Твой прогноз уже в чате. Нажми «Открыть разбор», чтобы вернуться к нему.':'');
   if(['sending','uncertain'].includes(data.deliveryState))message('Проверь сообщения в боте. Если файл не пришёл, напиши Ольге — мы поможем получить твой прогноз.');
+  window.scrollTo({top:0,behavior:'auto'});
  }
  function accessError(error){
   el('box-grid').classList.add('hidden');el('box-retry').classList.remove('hidden');
@@ -70,6 +71,7 @@ export function initBoxes(tg,mode){
  for(let i=1;i<=3;i++){
   const b=document.createElement('button');b.type='button';b.className='gift-choice';b.dataset.box=String(i);b.disabled=true;b.setAttribute('aria-label','Открыть коробочку '+i);
   b.innerHTML='<span class="gift-physical"><img class="gift-base" src="assets/gift-base.webp" alt=""/><span class="gift-glow"></span><img class="gift-emerging-cover" alt=""/><img class="gift-lid" src="assets/gift-lid.webp" alt=""/><img class="gift-bow" src="assets/gift-bow.webp" alt=""/><span class="gift-reflection"><img src="assets/gift-base.webp" alt=""/><img class="ref-bow" src="assets/gift-bow.webp" alt=""/></span></span>';
+  for(const side of ['left','right']){const ribbon=document.createElement('img');ribbon.src='assets/gift-bow.webp';ribbon.alt='';ribbon.className='gift-bow-'+side;b.querySelector('.gift-physical').appendChild(ribbon)}
   b.addEventListener('pointerdown',()=>{if(!busy)b.classList.add('pressing')});
   for(const event of ['pointerup','pointerleave','pointercancel'])b.addEventListener(event,()=>b.classList.remove('pressing'));
   b.addEventListener('click',()=>pickBox(i));el('box-grid').appendChild(b);
