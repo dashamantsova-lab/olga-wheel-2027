@@ -30,7 +30,7 @@ function storage() {
 }
 test('concurrent clicks, reopen cooldown and restart do not duplicate API calls',async()=>{
   let calls=0;let release;const gate=new Promise(r=>release=r);const old=globalThis.fetch;
-  globalThis.fetch=async(url,options)=>{calls++;assert.equal(url,'https://leadconverter.ru/api/v1/lc-test-only/bot.startFromStage');assert.equal(options.body.get('user_id'),'1234567890123');assert.equal(options.body.get('bot_stage_id'),'654');assert.equal(options.body.get('channel_id'),'987');assert.equal(options.body.has('forced'),false);await gate;return new Response('');};
+  globalThis.fetch=async(url,options)=>{calls++;assert.equal(url,'https://leadconverter.ru/api/v1/lc-test-only/bot.startFromStage');assert.equal(options.redirect,'manual');assert.equal(options.body.get('user_id'),'1234567890123');assert.equal(options.body.get('bot_stage_id'),'654');assert.equal(options.body.get('channel_id'),'987');assert.equal(options.body.has('forced'),false);await gate;return new Response('');};
   try {
     const db=storage();const e={...env,PURCHASE_DB:db};const auth=await validateInitData(signed(),token);
     const first=dispatchPurchase(auth,e);
@@ -47,6 +47,11 @@ test('ambiguous upstream error and restart never trigger automatic resending',as
   try {const e={...env,PURCHASE_DB:storage()};const auth=await validateInitData(signed(),token);for(const hash of [auth.hash,auth.hash,'new-session']){const r=await dispatchPurchase({...auth,hash},e);assert.equal(r.status,409);}assert.equal(calls,1);}finally{globalThis.fetch=old;}
 });
 test('HTTP 200 error body is not acknowledged as success',async()=>{const old=globalThis.fetch;globalThis.fetch=async()=>new Response('{"error":"bad stage"}');try{const auth=await validateInitData(signed(),token);const r=await dispatchPurchase(auth,{...env,PURCHASE_DB:storage()});assert.equal((await r.json()).ok,false);}finally{globalThis.fetch=old;}});
+
+test('redirects are not followed or acknowledged and do not trigger resending',async()=>{
+ const old=globalThis.fetch;let calls=0;globalThis.fetch=async(url,options)=>{calls++;assert.equal(options.redirect,'manual');return new Response(null,{status:302,headers:{Location:'https://other.test/'}});};
+ try{const e={...env,PURCHASE_DB:storage()},auth=await validateInitData(signed(),token);assert.equal((await dispatchPurchase(auth,e)).status,409);assert.equal((await dispatchPurchase(auth,e)).status,409);assert.equal(calls,1);}finally{globalThis.fetch=old;}
+});
 
 test('diagnostics retain status and fixed category without response secrets or profile',async()=>{
   const old=globalThis.fetch, db=storage();
