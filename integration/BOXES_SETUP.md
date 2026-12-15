@@ -26,7 +26,7 @@ Existing guide-selection message must use a Telegram WebApp button, not an ordin
 
 `{"inline_keyboard":[[{"text":"🎁 Выбрать коробочку","web_app":{"url":"https://dashamantsova-lab.github.io/olga-wheel-2027/?mode=boxes"}}]]}`
 
-The actual UI was audited but no LC scenario change is claimed until the activation and files are ready and a test passes. Variable syntax `{{user_id}}` and existing channel-token syntax were observed in the current scenario.
+Saved in the actual LC UI on 2026-12-16: added JSON POST activation to existing action 6755221, keeping its group action and next step. Filled the previously empty reply_markup in existing action 6755713 with the WebApp button. Payment configuration was not changed. Real execution is unverified until R2 activation, file upload and end-to-end test. Variable syntax `{{user_id}}` and existing channel-token syntax were observed in the current scenario.
 
 ## Contract
 
@@ -50,3 +50,7 @@ An explicit Telegram `{ok:false}` allows retry with the same choice. A network t
 Run `node --test tests/client.test.mjs tests/boxes.test.mjs`. PDF-dependent backend tests require original private PDFs under `private/` or `BOXES_FIXTURE_DIR`; those tests are skipped without fixtures. Never commit fixtures. Tests use in-memory SQLite and mocked Telegram. They are not a substitute for a real Telegram/payment test.
 
 Rollback: `backup/before-boxes-delivery-20261216`, original main commit `2e7c2b616164dfbf47bebdc56f0d7f65b6ce8895`; original Worker version ef22d8c1. Added D1 tables can remain without affecting /purchase.
+
+## Deployment observed on 2026-12-16
+
+Worker deployed as active version `a6e9942e`, source copied back from editor and compared before deployment. D1 additive schema executed successfully. An unsigned live POST to `/boxes/status` returned 401 auth. R2 is still awaiting owner billing setup; no PDFs have been uploaded to Cloudflare yet. No real Telegram delivery or paid order was tested.
