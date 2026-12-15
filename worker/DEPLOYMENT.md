@@ -118,3 +118,14 @@ Asked tester for approximate click-to-message duration and whether Mini App clos
 ## Rollback baseline before reminder suppression — 2026-12-15
 
 User authorized suppressing the 3-minute offer after a Mini App purchase click. Before edits: funnel 293269 action 6751105 -> delay 6751113 (0 days / 0 hours / 3 minutes / 0 seconds) -> stage 6751107 (Шаг 5); Worker 38c70909 directly starts 6751115 and sets no click variable. Restore delay's Next step to Шаг 5 and restore Worker version 38c70909 to roll back this feature. Keep all offer/payment blocks unchanged. Intended new variable: wheel_offer_clicked=1; retain this campaign-level marker across repeat app opens.
+
+
+## Conditional reminder deployed — 2026-12-15
+
+Authorized by user. Worker version 3c747442 now includes variable[wheel_offer_clicked]=1 in the existing bot.startFromStage form POST. The server-controlled value is applied by LeadConverter before the unchanged target stage 6751115. No extra API request, client UI, credentials, or schema changes. Same auth and duplicate guards retained. All 19 tests pass, with an assertion verifying the marker in the stage request.
+
+Added condition stage 6753280 (currently titled Условие 2) in existing funnel 293269. Condition: arbitrary input {{wheel_offer_clicked}} equals 1. True branch has no next step (stop); false branch goes to stage 6751107 (Шаг 5). Rewired delay 6751113 Next step from Шаг 5 to Условие 2. Delay remains exactly 3 minutes. Verified persisted condition, branches and delay next step after page reload. All messages, payment/product settings and other steps unchanged. Marker persists across app reopens; it is not reset at game entry.
+
+Rollback: restore delay 6751113 Next step to Шаг 5 and Worker version 38c70909; leave detached condition for review or remove via normal UI recovery policy. Existing pending jobs may have been scheduled before this change; test on a fresh scenario entry. A reminder already sent before clicking cannot be recalled. A timer check and click happening simultaneously can race; this design checks immediately before dispatch, without a cross-system transaction.
+
+Production handler verified to remain origin-protected. End-to-end Telegram verification of BOTH marker branches is pending. Direct stage delivery without the new marker was previously confirmed. Tester allowlist remains @dariamants; do not claim public launch or actual payment verification.
