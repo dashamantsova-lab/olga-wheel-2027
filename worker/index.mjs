@@ -78,17 +78,24 @@ export async function dispatchPurchase(auth,env) {
     const latest=previous || await db.prepare('SELECT status FROM purchase_requests WHERE subscriber_key=?1 ORDER BY created_at DESC LIMIT 1').bind(subscriber).first();
     return json({ok:false,code:latest?.status==='sent'?'cooldown':latest?.status||'unknown'},409);
   }
-  let status='unknown';
+  let status='unknown', httpStatus=null, responseKind='exception', apiStatus=null;
   try {
     const body=new URLSearchParams({user_id:auth.userId,channel_id:env.LC_CHANNEL_ID,bot_stage_id:env.LC_STAGE_ID});
     if(env.LEADCONVERTER_SECRET)body.set('secret',env.LEADCONVERTER_SECRET);
     const response=await fetch(`https://leadconverter.ru/api/v1/${encodeURIComponent(env.LEADCONVERTER_API_TOKEN)}/bot.startFromStage`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,redirect:'error',signal:AbortSignal.timeout(12000)});
     const text=(await response.text()).trim();
+    httpStatus=response.status;
+    responseKind=text===''?'empty':text==='ok'||text==='"ok"'?'ok':text.startsWith('<')?'html':'other';
+    try {const parsed=JSON.parse(text);if(parsed && typeof parsed==='object'){responseKind=parsed.error?'json_error':'json';if(Number.isInteger(parsed.status))apiStatus=parsed.status;}} catch {}
     if(response.status===200 && ['', 'ok', '"ok"'].includes(text))status='sent';
   }catch{/* Never log outbound URL, credentials, initData or upstream exceptions. */}
+  // Store only status numbers and fixed categories, never response text or profiles.
+  await db.prepare('INSERT OR REPLACE INTO purchase_diagnostics (request_key,http_status,response_kind,api_status,created_at) VALUES (?1,?2,?3,?4,?5)').bind(key,httpStatus,responseKind,apiStatus,now).run().catch(()=>{});
   // If this write fails, pending stays persisted and prevents a blind retry.
   await db.prepare('UPDATE purchase_requests SET status=?1 WHERE request_key=?2').bind(status,key).run();
   // Retain expired claims for another day; they can no longer authenticate.
   await db.prepare('DELETE FROM purchase_requests WHERE expires_at<?1').bind(now-86400000).run().catch(()=>{});
+  await db.prepare('DELETE FROM purchase_diagnostics WHERE created_at<?1').bind(now-172800000).run().catch(()=>{});
   return status==='sent'?json({ok:true,status:'sent'}):json({ok:false,code:'unknown'},409);
 }
+
