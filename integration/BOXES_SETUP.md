@@ -54,3 +54,5 @@ Rollback: `backup/before-boxes-delivery-20261216`, original main commit `2e7c2b6
 ## Deployment observed on 2026-12-16
 
 Worker deployed as active version `a6e9942e`, source copied back from editor and compared before deployment. D1 additive schema executed successfully. An unsigned live POST to `/boxes/status` returned 401 auth. R2 is still awaiting owner billing setup; no PDFs have been uploaded to Cloudflare yet. No real Telegram delivery or paid order was tested.
+
+Mobile layout checked in published Chrome preview at 320/375/390/430px: no horizontal overflow. Physical iPhone Telegram test remains pending.
