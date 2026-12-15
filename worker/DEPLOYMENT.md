@@ -113,3 +113,8 @@ Tester reports message delivery with a delay. D1 confirms a new request at 10:43
 Read-only inspection of funnel 293269 shows an existing 3-minute delay stage 6751113 in the normal offer sequence. The Mini App API directly targets stage 6751115 (full forecast/product payment), bypassing preceding stages. No separate delay was visible inside target stage; product, 1,999 RUB button, and Prodamus settings remain unchanged. Closed editor with Cancel. Do not remove the 3-minute sequence delay without a product decision; it does not establish the cause of the direct API latency.
 
 Asked tester for approximate click-to-message duration and whether Mini App closed automatically or showed a warning. Duplicate absence, closing behavior, payment checkout, and unrestricted public launch are still not fully verified. Test allowlist remains enabled.
+
+
+## Rollback baseline before reminder suppression — 2026-12-15
+
+User authorized suppressing the 3-minute offer after a Mini App purchase click. Before edits: funnel 293269 action 6751105 -> delay 6751113 (0 days / 0 hours / 3 minutes / 0 seconds) -> stage 6751107 (Шаг 5); Worker 38c70909 directly starts 6751115 and sets no click variable. Restore delay's Next step to Шаг 5 and restore Worker version 38c70909 to roll back this feature. Keep all offer/payment blocks unchanged. Intended new variable: wheel_offer_clicked=1; retain this campaign-level marker across repeat app opens.
