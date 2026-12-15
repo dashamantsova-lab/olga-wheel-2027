@@ -136,3 +136,10 @@ Production handler verified to remain origin-protected. End-to-end Telegram veri
 User explicitly requested enabling the integration for every user rather than just the tester. Removed the Production TEST_TELEGRAM_USERNAME binding via Delete & Deploy. TEST_TELEGRAM_USER_ID was not configured. Cloudflare confirms active version ef22d8c1 at 100% traffic, Ready, with message Deleted Variable binding TEST_TELEGRAM_USERNAME. Runtime vars verified: INTEGRATION_ENABLED=true, LC_CHANNEL_ID=9191346395, LC_STAGE_ID=6751115. Both encrypted API secrets and PURCHASE_DB binding remain configured. Worker source, Telegram signature/expiry checks, exact-origin CORS, SQL duplicate guards and click marker unchanged.
 
 Rollback only this access change by restoring version 3c747442 or adding TEST_TELEGRAM_USERNAME=dariamants again and deploying. Public-account Telegram smoke test and the two reminder branches still need factual verification; actual payments remain unexecuted.
+
+
+## /start entry investigation baseline — 2026-12-15
+
+User reports no response to plain /start at 14:21 Moscow in screenshot. Read-only inspection: funnel 293269 active, repeat launches enabled, no start words, default trigger 6751093 next stage Шаг 1 (6751092). Other two funnels: 226992 has no start words; 226991 has Карта and Расклад only. Thus plain /start is unassigned campaign-wide. No token, channel connection, or scenario edits have been made during diagnosis.
+
+Intended minimal fix: assign /start to existing Wheel funnel, add a channel condition at standard entry so only channel 9191346395 reaches Шаг 1, with nonmatching branch ending. No new bots, no old-funnel modifications. Rollback: remove /start start word, restore default trigger next step to Шаг 1, detach the new entry guard. Preserve direct payment stage API and reminder guard.
