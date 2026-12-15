@@ -10,3 +10,12 @@ CREATE TABLE IF NOT EXISTS box_delivery_events (
  telegram_id TEXT PRIMARY KEY, variant INTEGER NOT NULL CHECK(variant IN(1,2,3)),
  telegram_message_id INTEGER NOT NULL, delivered_at INTEGER NOT NULL
 );
+
+-- Additive migration in existing PURCHASE_DB. No R2 or PDF storage is needed.
+CREATE TABLE IF NOT EXISTS box_dispatch_requests (
+ telegram_id TEXT PRIMARY KEY,
+ status TEXT NOT NULL CHECK(status IN('sending','accepted','retry','uncertain')),
+ attempt_id TEXT NOT NULL,
+ created_at INTEGER NOT NULL,
+ updated_at INTEGER NOT NULL
+);
