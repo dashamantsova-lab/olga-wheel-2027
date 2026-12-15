@@ -77,3 +77,8 @@ API LeadConverter не документирует ключ идемпотент�
 Создана D1 olga-wheel-purchase-guard (64b2066c-7de0-4dc9-ab5e-aeaed9c247db), SQL schema.sql применена успешно, binding PURCHASE_DB подключён. LC_CHANNEL_ID=9191346395, LC_STAGE_ID=6751115, INTEGRATION_ENABLED=false. Запись логов отключена. TELEGRAM_BOT_TOKEN и LEADCONVERTER_API_TOKEN сохранены как Secrets; дополнительный секрет в LeadConverter не установлен. Тест в Telegram ещё не выполнен.
 
 Worker опубликован из 0e5b7ec, версия Cloudflare 1b7e5dd4. Реально проверены ответы 403 без разрешённого Origin, 405 для GET с разрешённым Origin, 415 без Content-Type. Входящие персональные записи CRM для интеграции не используются; тестовая личность может проверяться по username из валидированных initData.
+
+## Текущее состояние тестового запуска
+Worker Cloudflare: версия 2639b8d1, INTEGRATION_ENABLED=true, TEST_TELEGRAM_USERNAME=dariamants. Оба ключа сохранены как Secrets. В LeadConverter поле дополнительного секрета пустое. Неподписанный POST /purchase с разрешённым Origin фактически отклонён 401 auth.
+Клиент опубликован в main коммитом fa30f8c9e7d71aaad848ffd028704538518a2104. GitHub Pages run 49431881414 завершился success. На опубликованной странице подтверждены Worker endpoint и отсутствие прежнего deep link /start в обработчике покупки.
+Ожидается ручной тест аккаунтом @dariamants в Telegram. Агрегированный SQL-запрос статусов до теста вернул пустой результат; отправок не подтверждено. Не включать общий доступ до фактического теста сообщения, дублей и существующей страницы оплаты. Не запускать платежи.
