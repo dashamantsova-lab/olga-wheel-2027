@@ -81,6 +81,7 @@ export async function dispatchPurchase(auth,env) {
   let status='unknown', httpStatus=null, responseKind='exception', apiStatus=null;
   try {
     const body=new URLSearchParams({user_id:auth.userId,channel_id:env.LC_CHANNEL_ID,bot_stage_id:env.LC_STAGE_ID});
+    body.set('variable[wheel_offer_clicked]','1');
     if(env.LEADCONVERTER_SECRET)body.set('secret',env.LEADCONVERTER_SECRET);
     const response=await fetch(`https://leadconverter.ru/api/v1/${encodeURIComponent(env.LEADCONVERTER_API_TOKEN)}/bot.startFromStage`,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body,redirect:'manual',signal:AbortSignal.timeout(12000)});
     const text=(await response.text()).trim();
