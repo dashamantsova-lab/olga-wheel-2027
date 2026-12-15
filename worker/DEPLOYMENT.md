@@ -82,3 +82,14 @@ Worker опубликован из 0e5b7ec, версия Cloudflare 1b7e5dd4. Р
 Worker Cloudflare: версия 2639b8d1, INTEGRATION_ENABLED=true, TEST_TELEGRAM_USERNAME=dariamants. Оба ключа сохранены как Secrets. В LeadConverter поле дополнительного секрета пустое. Неподписанный POST /purchase с разрешённым Origin фактически отклонён 401 auth.
 Клиент опубликован в main коммитом fa30f8c9e7d71aaad848ffd028704538518a2104. GitHub Pages run 49431881414 завершился success. На опубликованной странице подтверждены Worker endpoint и отсутствие прежнего deep link /start в обработчике покупки.
 Ожидается ручной тест аккаунтом @dariamants в Telegram. Агрегированный SQL-запрос статусов до теста вернул пустой результат; отправок не подтверждено. Не включать общий доступ до фактического теста сообщения, дублей и существующей страницы оплаты. Не запускать платежи.
+
+
+## Diagnostic follow-up — 2026-12-15
+
+The tester reported no bot message. D1 showed one unknown request created at 06:59:28 UTC, expiring at 07:59:13 UTC. No original upstream HTTP status was retained, so the cause is unconfirmed. Keep the claim to avoid blind retries.
+
+Refreshed the LeadConverter Secret from the campaign API settings without exposing it. Read-only subscriber.has returned HTTP 200 and `no` for nonexistent subscriber 0, including form POST. This verifies API authorization and form transport only, not bot delivery.
+
+Production Worker version c82765cb adds purchase_diagnostics with request hash, HTTP status, fixed response category, optional numeric JSON status, and timestamp. No upstream response body, tokens, initData, or user profiles are stored. Diagnostics expire after 48 hours. The existing unknown record has no diagnostics; a new authenticated attempt after its expiry is needed. Schema was applied in D1. 18 local tests pass. Origin-less requests still return 403. Test restriction to signed @dariamants remains enabled.
+
+Telegram delivery and the existing payment checkout have not been verified. Do not declare the integration operational or remove the tester restriction before a successful Telegram test.
