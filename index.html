@@ -1,145 +1,29 @@
-<!doctype html><html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><title>Колесо года — 2027 | Ольга Синицина</title><meta name="theme-color" content="#eaf3f8"/><style>
-:root{font-family:Georgia,'Times New Roman',serif;color:#faf3ea;background:#1a2035}*{box-sizing:border-box}body{margin:0;min-height:100dvh;background:radial-gradient(circle at 80% 0%,#53617b88,transparent 50%),radial-gradient(circle at 10% 70%,#75425b66,transparent 55%),#151b2d}body::before{content:'✦  ✧    ✦    ✧     ✦    ✧      ✦';position:fixed;top:6%;left:0;width:100%;text-align:center;opacity:.35;color:#f7ddab;letter-spacing:2.2rem;pointer-events:none}main{max-width:480px;margin:auto;padding:34px 20px 42px;min-height:100dvh}.tag{font-family:system-ui,sans-serif;font-size:.67rem;letter-spacing:.22em;text-transform:uppercase;color:#dbc6ad;text-align:center}.title{text-align:center;font-weight:400;font-size:2.25rem;line-height:1.12;margin:12px 0}.subtitle{text-align:center;font:400 .92rem/1.65 system-ui,sans-serif;color:#d8d8e7;max-width:330px;margin:0 auto 20px}.panel{border:1px solid #ead0a36e;border-radius:24px;background:linear-gradient(140deg,#30344ad9,#1c2439ed);box-shadow:0 20px 80px #0005;padding:18px;margin-top:18px}.btn{font-family:system-ui,sans-serif;font-weight:650;letter-spacing:.02em;font-size:.96rem;background:linear-gradient(120deg,#f8e8c9,#ddbc83);color:#3b2632;border:0;border-radius:18px;min-height:54px;width:100%;padding:14px;cursor:pointer;box-shadow:0 6px 25px #ddbd8040}.btn:disabled{opacity:.55;cursor:not-allowed}.btn.outline{background:#ffffff0a;border:1px solid #eed4ac8a;color:#fff;box-shadow:none}.minor{font:400 .8rem/1.6 system-ui,sans-serif;text-align:center;color:#d4d4e3}.hidden{display:none!important}.wheel-holder{position:relative;width:min(83vw,352px);aspect-ratio:1;margin:28px auto 24px}.pointer{position:absolute;z-index:4;left:50%;top:-12px;transform:translateX(-50%);font-size:35px;color:#fce5af;text-shadow:0 1px 8px #ffd28b}.wheel{width:100%;height:100%;border:7px solid #d9b47f;border-radius:100%;box-shadow:0 0 0 4px #886d69,0 0 40px #cfb48240,inset 0 0 30px #0005;position:relative;overflow:hidden;transition:transform 4.5s cubic-bezier(.15,.78,.1,1);background:conic-gradient(#3b4c60 0deg 40deg,#805364 40deg 80deg,#244b50 80deg 120deg,#6b4b65 120deg 160deg,#425474 160deg 200deg,#9a7058 200deg 240deg,#42595b 240deg 280deg,#7e6375 280deg 320deg,#525078 320deg 360deg)}.wheel:after{content:'☽';position:absolute;inset:40%;border:3px solid #f5dfa9;background:#2b344a;color:#e8d5a8;border-radius:50%;display:grid;place-items:center;font-size:2rem}.sector{position:absolute;left:50%;top:50%;width:45%;height:20px;transform-origin:0 50%;font:600 clamp(9px,2.1vw,11px)/1.1 system-ui,sans-serif;text-align:center;text-shadow:0 1px 2px #0009;color:#fff;white-space:normal;display:flex;justify-content:center;align-items:center}.result-card{width:min(67%,260px);display:block;margin:15px auto;border-radius:14px;box-shadow:0 12px 50px #0009;border:1px solid #eddcbb}.gold{color:#f6d9a3}.result-title{text-align:center;font-size:1.6rem;margin:12px 0 7px}.result-sphere{text-align:center;color:#e1cda9;font:600 .91rem system-ui,sans-serif}.reading{font:400 .94rem/1.75 system-ui,sans-serif;color:#eee7e7;white-space:pre-line;margin-top:18px}.reading strong{color:#f6d9a3}.box-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:24px 0}.box-choice{border:2px solid #e8d0a88c;border-radius:17px;padding:4px;background:#ffffff12;color:white;cursor:pointer;overflow:hidden}.box-choice img{height:155px;width:100%;object-fit:cover;border-radius:13px}.box-choice span{display:block;font:600 .76rem system-ui,sans-serif;padding:8px 0}.box-choice.chosen{border-color:#ffe3a8;box-shadow:0 0 22px #e0c78caa;transform:scale(1.02)}.box-art{width:100%;border-radius:17px;display:block;margin:12px auto 20px}.notice{background:#e8d09a16;border-radius:14px;border:1px solid #e8d09a50;padding:14px;font:400 .83rem/1.6 system-ui,sans-serif}.back{margin:12px 0 0}.smallprint{text-align:center;font:.72rem/1.6 system-ui,sans-serif;color:#bfbecb;margin:18px 0}
-
-/* Sculpted gold rim, glazed sectors and upright multiline labels. */
-.wheel-holder{width:min(100%,400px);margin:34px auto 32px;isolation:isolate;filter:drop-shadow(0 18px 16px #070b20aa)}
-.wheel-holder:before{content:"";position:absolute;inset:-4px;border-radius:50%;background:conic-gradient(from 25deg,#6c421e,#fff3c5 8%,#b77c36 17%,#fff5d0 28%,#9b622c 42%,#f8d68d 57%,#805129 68%,#fff1bd 80%,#be8b45 91%,#6c421e);box-shadow:0 3px 0 #fce6ab,0 8px 0 #694827,0 11px 2px #271d24,0 0 36px #e4bb6445,inset 0 1px 2px #fff9df;z-index:-1}
-.wheel{border:0;background:transparent;box-shadow:none;overflow:visible;border-radius:50%;padding:8px;transition:transform 4.5s cubic-bezier(.15,.78,.1,1)}
-.wheel:after{display:none}.wheel-svg{display:block;width:100%;height:100%;overflow:visible}
-.wheel-label{font-family:system-ui,sans-serif;font-size:16px;font-weight:650;fill:#fff7e8;paint-order:stroke;stroke:#09122260;stroke-width:2px;stroke-linejoin:round;text-anchor:middle;dominant-baseline:middle;letter-spacing:.05px;pointer-events:none}
-.wheel-hub{position:absolute;inset:41%;display:grid;place-items:center;pointer-events:none;border-radius:50%;border:2px solid #fff1bf;background:radial-gradient(circle at 30% 20%,#656076,#292b44 60%,#161d32);color:#ffe4a8;font:34px Georgia,serif;box-shadow:0 5px 8px #0008,0 0 0 3px #986b38,0 0 0 5px #efd294,inset 0 2px 6px #fff3c666;text-shadow:0 0 12px #f5cf6d66}
-.pointer{top:-19px;font-size:34px;color:#fff0ba;text-shadow:0 2px 1px #93602b,0 0 16px #ffd87a,0 0 34px #ffd87a88;filter:drop-shadow(0 5px 4px #080b2480)}
-.wheel-sparkle{position:absolute;z-index:5;pointer-events:none;color:#fff4cc;font:28px Georgia,serif;text-shadow:0 0 7px #fff,0 0 18px #ffdc87;animation:twinkle 3.4s ease-in-out infinite}
-.wheel-sparkle.s1{left:12%;top:9%}.wheel-sparkle.s2{right:2%;top:43%;font-size:21px;animation-delay:-1.4s}.wheel-sparkle.s3{left:24%;bottom:-2%;font-size:22px;animation-delay:-2.4s}
-@keyframes twinkle{0%,100%{opacity:.3;transform:scale(.65) rotate(-8deg)}50%{opacity:1;transform:scale(1.12) rotate(8deg)}}
-.reading{font-size:1rem;line-height:1.8}.subtitle{font-size:1rem}.smallprint{font-size:.78rem}
-@media(prefers-reduced-motion:reduce){.wheel-sparkle{animation:none;opacity:.75}.wheel{transition-duration:.1s}}
-
-
-body:before{display:none}body{overflow-x:hidden}main{position:relative;z-index:1;padding-top:max(34px,env(safe-area-inset-top));padding-bottom:max(42px,env(safe-area-inset-bottom))}
-.winter-scene{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:0;contain:strict}
-.snowflake{position:absolute;left:var(--x);top:-12vh;width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--opacity);box-shadow:0 0 5px #e3efff66;animation:snowfall var(--duration) linear var(--delay) infinite;will-change:transform}
-.sky-star{position:absolute;left:var(--x);top:var(--y);font-size:var(--size);color:#ffe5b0;text-shadow:0 0 9px #ffe0a680;line-height:1;animation:starshine var(--duration) ease-in-out var(--delay) infinite}
-@keyframes snowfall{from{transform:translate3d(-12px,-5vh,0)}to{transform:translate3d(var(--drift),117vh,0)}}
-@keyframes starshine{0%,100%{opacity:.12;transform:scale(.65)}50%{opacity:.85;transform:scale(1.15)}}
-.wheel-holder{cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline-offset:12px}
-.wheel-holder:focus-visible{outline:2px solid #fff0bc;border-radius:50%}.wheel-holder[aria-disabled="true"]{cursor:wait}
-.wheel-holder:before{animation:rim-orbit 18s linear infinite}
-.wheel-holder:after{content:"";position:absolute;inset:-4px;padding:13px;border-radius:50%;pointer-events:none;z-index:3;background:conic-gradient(from 0deg,transparent 0deg 32deg,#fff9dfaa 43deg,#fff4bd33 54deg,transparent 68deg 209deg,#fff9dbaa 226deg,transparent 244deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:rim-orbit 7s linear infinite}
-@keyframes rim-orbit{to{transform:rotate(360deg)}}
-.wheel-label{font-size:16px;letter-spacing:0;stroke-width:2.4px}.wheel-hub{z-index:2}
-.result-card-frame{position:relative;width:min(78%,280px);aspect-ratio:var(--card-ratio, .62);margin:18px auto 20px;overflow:hidden;border-radius:7% / 4.5%;box-shadow:0 12px 38px #0008}
-.result-card-frame .result-card{position:absolute;display:block;width:var(--card-width,100%);max-width:none;height:auto;left:var(--card-left,0%);top:var(--card-top,0%);margin:0;border:0;border-radius:0;box-shadow:none}
-@media(prefers-reduced-motion:reduce){.snowflake{animation:none;display:none}.sky-star{animation:none;opacity:.4}.wheel-holder:before,.wheel-holder:after{animation:none}}
-.scene-paused .snowflake,.scene-paused .sky-star,.scene-paused .wheel-holder:before,.scene-paused .wheel-holder:after,.scene-paused .wheel-sparkle{animation-play-state:paused}
-
-
-.card-image-status{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:20px;font:400 .9rem/1.6 system-ui,sans-serif;color:#d8d8e7}.card-image-status p{margin:0}.card-image-status .btn{font-size:.82rem;min-height:44px;padding:10px}
-.limit-notice{text-align:center}.limit-moon{font:48px Georgia,serif;color:#f6d9a3;margin:8px 0 18px;text-shadow:0 0 20px #e0bd8666}.limit-notice .subtitle{margin:14px auto 8px}
-
-/* Olga Sinitsina 2027: light silver-blue editorial design with burgundy accents.
-   Visual-only overrides; do not change purchase events, cards or navigation. */
-:root{color:#243247;background:#eaf3f8;color-scheme:light}
-html{background:#eaf3f8}
-body{color:#243247;background:
-  radial-gradient(ellipse at 12% 7%,#fff 0%,transparent 43%),
-  radial-gradient(ellipse at 88% 48%,#cbdfea9c 0%,transparent 47%),
-  linear-gradient(165deg,#f9fcff 0%,#e1edf5 50%,#f5f8fc 100%);
-  background-attachment:fixed}
-main{max-width:510px;padding-left:19px;padding-right:19px}
-body:before{display:block;content:"";top:0;left:0;inset:0;width:auto;position:fixed;opacity:1;pointer-events:none;letter-spacing:normal;
-  background:linear-gradient(115deg,transparent 0 42%,#ffffff66 47%,transparent 53% 100%),radial-gradient(circle at 14% 16%,#ffffffbb 0 1px,transparent 2px),radial-gradient(circle at 81% 71%,#a8bdcd77 0 1px,transparent 3px);z-index:0}
-.tag{color:#6a7688;font-size:.68rem;letter-spacing:.2em}
-.title{color:#16263e;font-size:2.45rem;letter-spacing:-.025em;margin:10px 0 13px}
-.gold{color:#790f2c}
-.subtitle{color:#546275;font-size:.96rem;line-height:1.65}
-.panel{border:1px solid #c2d3de;border-radius:17px;background:linear-gradient(146deg,#ffffffed,#edf4faef);
-  box-shadow:0 14px 42px #51657924,0 1px 2px #ffffff inset;padding:20px}
-.panel .tag{color:#798897}
-.result-title{color:#15243c;line-height:1.24}
-.result-title.gold{color:#7a1734}
-.result-sphere{color:#7a1734}
-.reading{color:#28364b;font-size:.98rem;line-height:1.8}
-.reading strong{color:#7a1734}
-.minor,.smallprint{color:#657386}
-.btn{color:#fff;background:linear-gradient(130deg,#8b1d3d,#641229);border:1px solid #8c304c;
-  border-radius:13px;box-shadow:0 6px 18px #7c1c3c2b;font-weight:650}
-.btn.outline{background:#ffffffac;color:#621f39;border:1px solid #bd9bab;box-shadow:none}
-.btn:focus-visible,.box-choice:focus-visible{outline:3px solid #a85773;outline-offset:3px}
-.wheel-holder{filter:drop-shadow(0 16px 15px #7890a04f);margin:32px auto 30px}
-.wheel-holder:before{background:conic-gradient(from 25deg,#8ea6b5,#fff 8%,#9cb8c7 17%,#f7fcff 28%,#92abbc 42%,#dbeaf1 57%,#879eae 68%,#ffffff 80%,#a9c1ce 91%,#8ea6b5);
-  box-shadow:0 3px 0 #fafdff,0 8px 0 #9db1be,0 10px 2px #c6d5dd,0 0 29px #c5dce6,inset 0 1px 2px #fff}
-.wheel-holder:after{background:conic-gradient(from 0deg,transparent 0deg 32deg,#ffffffc9 43deg,#ffffff50 54deg,transparent 68deg 209deg,#ffffffe3 226deg,transparent 244deg)}
-.wheel-label{fill:#2e3d50;stroke:#f8fcffcf;stroke-width:2.3px;text-shadow:none;font-weight:700}
-.wheel-hub{border-color:#fff;background:radial-gradient(circle at 30% 20%,#f9fcff,#dceaf2 62%,#bbcdd9);color:#7b1e3b;
-  box-shadow:0 4px 9px #52667b44,0 0 0 3px #94aaba,0 0 0 5px #eaf2f6,inset 0 2px 6px #fff;text-shadow:none}
-.pointer{color:#7c1836;text-shadow:0 1px 1px #fff,0 0 10px #c4d7e7;filter:drop-shadow(0 4px 3px #5e758640)}
-.wheel-sparkle{color:#aec2d1;text-shadow:0 0 7px #fff,0 0 13px #fff}
-.sky-star{color:#fff;text-shadow:0 0 8px #aabecf,0 0 15px #fff}
-.snowflake{background:#fff;box-shadow:0 0 6px #9ab8cb6e}
-.result-card-frame{box-shadow:0 14px 28px #65788c4a;border:1px solid #d2dfe7}
-.card-image-status{color:#43546b;background:#edf4f9}
-.limit-moon{color:#8b1f40;text-shadow:0 0 14px #d3e0e9}
-.notice{color:#37475a;border:1px solid #bfccd7;background:#f6f9fc}
-.box-choice{border:1px solid #c3d1dc;background:#fff;color:#71304a;box-shadow:0 4px 13px #8da7b82b}
-.box-choice.chosen{border:2px solid #87183b;box-shadow:0 0 15px #9b28413f}
-
-/* Premium winter stage — decorative background, fully interactive foreground */
-body{background:#dcebf5 url("assets/winter-stage.svg") center top / 100% 100dvh fixed no-repeat}
-.theatre-curtain{position:fixed;top:0;z-index:4;pointer-events:none;width:36vw;max-width:235px;height:clamp(130px,27vh,275px);filter:drop-shadow(0 8px 12px #440d284c)}
-.theatre-curtain.left{left:0;clip-path:polygon(0 0,100% 0,83% 14%,72% 36%,50% 65%,23% 90%,0 100%)}
-.theatre-curtain.right{right:0;transform:scaleX(-1);clip-path:polygon(0 0,100% 0,83% 14%,72% 36%,50% 65%,23% 90%,0 100%)}
-.theatre-curtain:before{content:"";position:absolute;inset:0;background:
-  repeating-linear-gradient(102deg,#43071e 0%,#7d1738 15%,#bc496b 26%,#6e1031 39%,#32071e 49%,#851639 61%,#b13c5c 74%,#3d0924 100%);
-  box-shadow:inset -14px -15px 25px #2502117a}
-.theatre-curtain:after{content:"";position:absolute;inset:0;border-right:3px solid #d2a56d;clip-path:polygon(0 0,100% 0,83% 14%,72% 36%,50% 65%,23% 90%,0 100%);box-shadow:inset -4px 0 9px #f5daa080}
-.tag{color:#5a4352;letter-spacing:.2em}
-.title{color:#18243d;text-shadow:0 2px 15px #fff}
-.subtitle{color:#423d4c}
-.wheel-holder{filter:drop-shadow(0 14px 15px #6a778c65)}
-.wheel-holder:before{background:conic-gradient(from 25deg,#8192a6,#fff 8%,#a0adbc 17%,#f9ffff 28%,#8c9dac 42%,#dbe9f4 57%,#7d8da2 68%,#fff 80%,#aabac7 91%,#8192a6);
- box-shadow:0 3px 0 #fff,0 8px 0 #9cadbc,0 10px 2px #617389,0 0 30px #e0f1ff,inset 0 1px 2px #fff}
-.wheel-hub{border:2px solid #f9fbff;background:radial-gradient(circle at 28% 15%,#fff,#dae7f1 57%,#acc0cf);color:#7a1134;box-shadow:0 4px 9px #4d607480,0 0 0 3px #99aabc,0 0 0 5px #f8fcff,inset 0 2px 7px #fff}
-.wheel-label{fill:#18273c;stroke:#f4f8ffad;stroke-width:2.6px}
-.wheel-label--light{fill:#fffafc;stroke:#550d2d;stroke-width:3px}
-.pointer{color:#821033;filter:drop-shadow(0 2px 2px #fff);text-shadow:0 0 8px #ffebf1}
-.panel{background:linear-gradient(135deg,#ffffffed,#ecf4fbee);backdrop-filter:blur(8px);border-color:#c4d2e0}
-.btn{background:linear-gradient(125deg,#9c244c,#650b2b);border:1px solid #af6b82;box-shadow:0 5px 16px #710f333f}
-.btn.outline{background:#f8fbffe8;border-color:#9b4761;color:#741334}
-.sky-star{color:#ffffff;text-shadow:0 0 7px #fff,0 0 14px #9cb8d8,0 0 25px #fff}
-.snowflake{opacity:var(--opacity);box-shadow:0 0 6px #fff,0 0 9px #c2d9f7}
-@media(max-width:430px){.theatre-curtain{width:30vw;height:185px}.title{font-size:2.35rem}main{padding-top:max(42px,env(safe-area-inset-top))}}
-@media(prefers-reduced-motion:reduce){.theatre-curtain{filter:none}}
-
-/* Keep the backdrop in the artwork itself; no geometric curtain overlays. */
-.theatre-curtain{display:none!important}
-body{background:#dcebf5 url("assets/winter-stage.svg") center top / 100% 100dvh fixed no-repeat}
-body:before{display:none!important}
-.tag{color:#583b4d;text-shadow:0 1px 5px #fff}
-.tag:after{content:"✦";display:block;font:16px Georgia,serif;letter-spacing:0;color:#ae7b50;margin:11px 0 -3px}
-.title{font-size:2.65rem;color:#13213b;text-shadow:0 2px 9px #ffffffbf}
-.subtitle{color:#3e3342;font-family:Georgia,'Times New Roman',serif;font-size:1.06rem;line-height:1.43;text-shadow:0 1px 8px #fff}
-.wheel-holder{margin:30px auto 35px;filter:drop-shadow(0 15px 20px #51678388)}
-.wheel-holder:before{box-shadow:0 3px 0 #fff,0 7px 0 #bac8d6,0 11px 4px #637c98,0 0 25px #fff,inset 0 1px 2px #fff}
-.wheel-svg{filter:drop-shadow(0 2px 4px #223b5a33)}
-.wheel-label{font-family:Georgia,'Times New Roman',serif;font-size:17px;font-weight:700;stroke-width:2.6px}
-.wheel-hub{box-shadow:0 4px 12px #34475f70,0 0 0 3px #aa9aa0,0 0 0 5px #fff,inset 0 2px 6px #fff}
-.btn{font-family:Georgia,'Times New Roman',serif;font-size:1.12rem;font-weight:600;border:2px solid #ad7082;border-radius:24px;background:linear-gradient(165deg,#a52d52,#640d2e 77%);box-shadow:0 9px 18px #69163754,0 1px 3px #fff6 inset}
-.btn.outline{background:#f9fbffe7;color:#7a1138;border:2px solid #8c183d;box-shadow:0 5px 12px #7286a529}
-.minor{font-family:Georgia,'Times New Roman',serif;color:#574a59;font-size:.9rem}
-.panel{background:linear-gradient(135deg,#ffffffed,#eff6fbe9);box-shadow:0 18px 34px #536c873d;border-color:#c5d3e2}
-@media(max-width:430px){.title{font-size:2.5rem}.wheel-label{font-size:16.5px}.subtitle{font-size:1rem}}
-
-/* final dimensional finish: clearer winter illumination and pearl/metal treatment */
-.wheel-holder:before{background:conic-gradient(from 8deg,#7d93aa,#fff 6%,#bdd4e5 12%,#718ba5 22%,#fffdf8 29%,#bdcbd7 35%,#819ab1 48%,#fff 57%,#7790aa 67%,#edf7ff 75%,#9db8cd 84%,#fff 90%,#718da6 100%);border:1px solid #dae7f2;box-shadow:0 3px 1px #fff,0 9px 1px #728aa2,0 14px 8px #5069845b,0 0 34px #f9ffff,inset 0 2px 3px #fff}
-.wheel-holder:after{inset:-4px;padding:12px;background:conic-gradient(from 19deg,transparent 0 16deg,#fff 27deg,#ffffffbd 31deg,transparent 43deg 160deg,#ffebcebd 178deg,transparent 196deg 285deg,#fff 298deg,transparent 313deg);animation:rim-orbit 12s linear infinite}
-.wheel-svg{filter:drop-shadow(0 4px 5px #29405b48)}
-.wheel-sparkle{font-size:20px;text-shadow:0 0 7px #fff,0 0 17px #fff,0 0 25px #ffe7bc}
-.wheel-label{paint-order:stroke;stroke:#ffffffc2;stroke-width:2.6px}
-.wheel-label--light{fill:#fffafc;stroke:#50102a;stroke-width:2.8px}
-.pointer{filter:drop-shadow(0 2px 4px #4e183b70);text-shadow:0 0 12px #fff}
+<!doctype html><html lang="ru"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"/><title>Колесо года — 2027 | Ольга Синицина</title><meta name="theme-color" content="#dfebf4"/><link rel="preload" as="image" href="assets/winter-gala-2027.webp"/><style>
+:root{font-family:Georgia,'Times New Roman',serif;color:#172438;background:#dfebf4;color-scheme:light;--wine:#760c30;--gold:#c59d68;--safe-top:max(env(safe-area-inset-top,0px),var(--tg-content-safe-area-inset-top,0px));--safe-bottom:max(env(safe-area-inset-bottom,0px),var(--tg-content-safe-area-inset-bottom,0px))}
+*{box-sizing:border-box}html{min-height:100%;background:#dfebf4}body{margin:0;min-height:100svh;overflow-x:hidden;background:#e2edf6}body:before{content:'';position:fixed;z-index:0;inset:0;max-width:760px;margin:auto;background:url('assets/winter-gala-2027.webp') center top / cover no-repeat;pointer-events:none}
+main{position:relative;z-index:1;max-width:480px;margin:auto;padding:calc(28px + var(--safe-top)) 18px calc(24px + var(--safe-bottom));min-height:100svh}.hidden{display:none!important}.theatre-curtain{display:none!important}
+main>.tag{text-align:center;max-width:64%;margin:8px auto 0;color:#503b4b;font:500 clamp(8px,2.25vw,11px)/1.5 system-ui,sans-serif;letter-spacing:.19em;text-transform:uppercase;text-shadow:0 1px 8px #fff}
+main>.tag:after{content:'✧';display:block;width:76%;margin:9px auto 0;color:#b88e58;font:23px/1 Georgia,serif;background:linear-gradient(90deg,transparent,#c59d6899 40%,transparent 43% 57%,#c59d6899 60%,transparent) center/100% 1px no-repeat}
+.title{font-size:clamp(32px,10.5vw,48px);font-weight:400;letter-spacing:-.035em;line-height:1.04;text-align:center;color:#111e30;margin:5px auto 8px;max-width:90%;text-shadow:0 2px 12px #ffffffb8}.title .gold{display:inline-block;color:#79092d;font-size:1.06em;letter-spacing:-.04em;margin-top:3px}.gold{color:var(--wine)}
+.subtitle{max-width:340px;margin:0 auto;color:#392f3c;text-align:center;font:400 clamp(14px,3.95vw,17px)/1.35 Georgia,'Times New Roman',serif;text-shadow:0 1px 7px #ffffffbd}#subtitle:after{content:'✧';display:block;width:65%;margin:10px auto -5px;font:17px/1 Georgia,serif;color:#bc955f;background:linear-gradient(90deg,transparent,#c7a572 38%,transparent 44% 56%,#c7a572 62%,transparent) center/100% 1px no-repeat}
+.wheel-holder{position:relative;width:min(100%,396px);aspect-ratio:1;margin:23px auto 25px;isolation:isolate;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;outline-offset:12px;filter:drop-shadow(0 13px 12px #536b8055)}
+.wheel-holder:before{content:'';position:absolute;inset:-5px;border-radius:50%;z-index:-1;background:conic-gradient(from 12deg,#8d9bad,#fff 8%,#d2dce6 14%,#76879e 22%,#fff 30%,#b3bfd0 39%,#8091a6 47%,#fff 58%,#abb7c9 65%,#edf4fa 76%,#6f819a 85%,#fff 92%,#9aaabe);border:1px solid #e6edf4;box-shadow:0 3px 0 #fff,0 7px 0 #91a3b6,0 10px 2px #d4dfe9,0 12px 5px #47617a55,inset 0 2px 3px #fff}
+.wheel-holder:after{content:'';position:absolute;inset:-5px;padding:10px;border-radius:50%;pointer-events:none;z-index:3;background:conic-gradient(from 24deg,transparent 0 15deg,#fff 24deg,transparent 34deg 139deg,#fff5d5da 151deg,transparent 163deg 253deg,#fff 267deg,transparent 280deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude;animation:metal-breath 5s ease-in-out infinite}
+.wheel-holder:focus-visible{outline:3px solid #8d3152;border-radius:50%}.wheel-holder[aria-disabled=true]{cursor:wait}.wheel{width:100%;height:100%;border-radius:50%;padding:7px;transition:transform 4.5s cubic-bezier(.15,.78,.1,1)}.wheel-svg{display:block;width:100%;height:100%;overflow:visible}.wheel-label{font-family:Georgia,'Times New Roman',serif;font-size:16.5px;font-weight:600;fill:#101b29;text-anchor:middle;dominant-baseline:middle;letter-spacing:0;paint-order:stroke;stroke:#ffffff3b;stroke-width:.45px;pointer-events:none}.wheel-label--light{fill:#fff8f3;stroke:#4c0b24;stroke-width:.7px}
+.wheel-hub{position:absolute;inset:40.3%;display:grid;place-items:center;pointer-events:none;z-index:2;border-radius:50%;border:1px solid #f9e6bd;background:radial-gradient(ellipse at 32% 20%,#fffffff5,#f2f6fb7a 35%,#a8b2c16b 69%,#fff9e99c 85%),url('assets/pearl-silver.webp') center/cover;color:var(--wine);font:clamp(27px,8.5vw,43px) Georgia,serif;box-shadow:0 3px 9px #293d586b,0 0 0 2px #bb9c74,0 0 0 4px #fff8e8,0 0 0 5px #9faab9,inset 0 2px 4px #fff,inset -3px -4px 8px #8c9aaf7a;text-shadow:0 1px 2px #fff}
+.pointer{position:absolute;z-index:5;left:50%;top:-8px;transform:translateX(-50%) rotate(45deg);width:25px;height:25px;border:2px solid #e0bd86;background:conic-gradient(from 0deg,#9b1745 0 25%,#58051f 25% 50%,#7d092d 50% 75%,#b32353 75%);box-shadow:0 0 0 1px #fff3da,2px 3px 5px #3c172e80;color:transparent;font-size:0}
+.wheel-sparkle{position:absolute;z-index:4;pointer-events:none;color:#fff9df;font:23px Georgia,serif;text-shadow:0 0 6px #fff,0 0 13px #ffe1a3,0 0 23px #fff;animation:twinkle 4s ease-in-out infinite}.wheel-sparkle.s1{left:10%;top:12%}.wheel-sparkle.s2{right:-1%;top:46%;font-size:18px;animation-delay:-1.5s}.wheel-sparkle.s3{left:31%;bottom:-2%;font-size:17px;animation-delay:-2.6s}
+.btn{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px solid #c6a474;border-radius:28px;color:#fffaf5;background:linear-gradient(165deg,#a72d5077,transparent 42%,#30001888),url('assets/velvet-wine.webp') center/cover;box-shadow:0 0 0 1px #fff4ce99,0 5px 13px #6a143c55,inset 0 2px 3px #fff6,inset 0 -3px 5px #32001977;font:500 clamp(18px,4.8vw,23px)/1.25 Georgia,serif;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}.btn:disabled{opacity:.6;cursor:wait}.btn:active{filter:brightness(.94)}.btn:focus-visible,.box-choice:focus-visible{outline:3px solid #a45870;outline-offset:4px}.btn.outline{color:#781033;border:1.5px solid #8b183b;background:linear-gradient(110deg,#ffffffce,#f0f3fae6 50%,#ffffffb8);box-shadow:inset 0 1px 3px #fff,0 3px 9px #8b9caf2b}.minor{font:400 13px/1.5 system-ui,sans-serif;text-align:center;color:#494251;margin:12px 0 15px}.minor:before,.minor:after{content:'';display:inline-block;width:18px;height:1px;background:#bd9b6c;vertical-align:middle;margin:0 7px}.back{margin:14px 0 0}.smallprint{text-align:center;font:12px/1.6 system-ui,sans-serif;color:#5d6070}
+.panel{margin-top:20px;padding:21px 18px;border:1px solid #c2cbd6;border-radius:20px;background:#fafdfff0;box-shadow:0 12px 30px #48617f24,inset 0 1px 2px #fff}.panel .tag{text-align:center;color:#695062;font:500 10px/1.5 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase}.result-title{text-align:center;color:#17243b;font:500 clamp(24px,6.6vw,31px)/1.2 Georgia,serif;margin:13px 0 9px}.result-title.gold{color:var(--wine)}.result-sphere{text-align:center;color:var(--wine);font:600 14px/1.5 system-ui,sans-serif}.reading{color:#293446;font:400 16px/1.8 system-ui,sans-serif;white-space:pre-line;margin-top:19px}.reading strong{color:var(--wine)}.panel .subtitle{font:400 16px/1.6 system-ui,sans-serif;color:#4b5260;text-shadow:none;margin:12px auto 18px}.panel .btn{margin-top:12px}.result-card-frame{position:relative;width:min(78%,280px);aspect-ratio:var(--card-ratio,.62);margin:18px auto 20px;overflow:hidden;border-radius:7% / 4.5%;box-shadow:0 12px 25px #4d587e4d}.result-card-frame .result-card{position:absolute;display:block;width:var(--card-width,100%);max-width:none;height:auto;left:var(--card-left,0%);top:var(--card-top,0%);margin:0;border:0;border-radius:0}
+.card-image-status{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:12px;text-align:center;padding:20px;background:#edf4f9;color:#43546b;font:400 14px/1.6 system-ui,sans-serif}.card-image-status p{margin:0}.card-image-status .btn{font:500 13px/1.4 system-ui,sans-serif;min-height:44px;padding:10px}.limit-notice{text-align:center}.limit-moon{font:48px Georgia,serif;color:var(--wine);margin:8px 0 18px}.notice{padding:14px;color:#38465b;font:14px/1.6 system-ui,sans-serif;border:1px solid #d4c3bd;background:#fff9f5;border-radius:13px}.box-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:24px 0}.box-choice{padding:4px;border:1px solid #c2cedb;border-radius:15px;background:#fff;color:#781435;cursor:pointer;overflow:hidden}.box-choice img{height:145px;width:100%;object-fit:cover;border-radius:11px}.box-choice span{display:block;padding:8px 0;font:600 11px/1.4 system-ui,sans-serif}.box-choice.chosen{border:2px solid var(--wine);box-shadow:0 0 12px #97254c44}.box-art{display:block;width:100%;border-radius:15px;margin:12px auto 20px}
+.winter-scene{position:fixed;inset:0;max-width:760px;margin:auto;overflow:hidden;pointer-events:none;z-index:0;contain:strict}.snowflake{position:absolute;left:var(--x);top:-12vh;width:var(--size);height:var(--size);border-radius:50%;background:#fff;opacity:var(--opacity);animation:snowfall var(--duration) linear var(--delay) infinite}.sky-star{position:absolute;left:var(--x);top:var(--y);font-size:var(--size);line-height:1;color:#fff;text-shadow:0 0 6px #fff,0 0 10px #ffe5af;animation:starshine var(--duration) ease-in-out var(--delay) infinite}.scene-paused .snowflake,.scene-paused .sky-star,.scene-paused .wheel-holder:after,.scene-paused .wheel-sparkle{animation-play-state:paused}
+@keyframes snowfall{from{transform:translate3d(-8px,-5vh,0)}to{transform:translate3d(var(--drift),117vh,0)}}@keyframes starshine{0%,100%{opacity:.1;transform:scale(.75)}50%{opacity:.65;transform:scale(1.05)}}@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.75)}50%{opacity:1;transform:scale(1.1)}}@keyframes metal-breath{0%,100%{opacity:.45}50%{opacity:.95}}
+@media(min-width:500px){main{padding-top:40px}.wheel-holder{margin-top:26px}main>.tag{font-size:11px}.title{font-size:48px}.subtitle{font-size:18px}}
+@media(max-width:340px){main{padding-left:16px;padding-right:16px}.title{font-size:33px}.minor{font-size:11px}.minor:before,.minor:after{width:10px;margin:0 4px}.wheel-holder{margin-top:22px;margin-bottom:22px}.panel{padding:18px 14px}.reading{font-size:15px}.box-choice img{height:120px}}
+@media(prefers-reduced-motion:reduce){.snowflake{display:none}.sky-star,.wheel-sparkle,.wheel-holder:after{animation:none}.sky-star{opacity:.35}.wheel{transition-duration:.1s}html{scroll-behavior:auto}}
 </style></head><body><div class="winter-scene" id="winter-scene" aria-hidden="true"></div><div class="theatre-curtain left" aria-hidden="true"></div><div class="theatre-curtain right" aria-hidden="true"></div><main><p class="tag">Ольга Синицина · Таро</p><h1 class="title">Колесо года<br/><span class="gold">2027</span></h1><p class="subtitle" id="subtitle">Девять сфер жизни. Один знак, который откроется тебе сегодня.</p><section id="wheel-screen"><div class="wheel-holder" id="wheel-trigger" role="button" tabindex="0" aria-label="Открыть предсказание касанием колеса" aria-disabled="false"><div class="pointer">◆</div><div class="wheel" id="wheel" role="img" aria-label="Колесо с девятью сферами жизни"></div><div class="wheel-hub" aria-hidden="true">☽</div><span class="wheel-sparkle s1" aria-hidden="true">✦</span><span class="wheel-sparkle s2" aria-hidden="true">✧</span><span class="wheel-sparkle s3" aria-hidden="true">✦</span></div><button class="btn" id="spin">Открыть предсказание</button><p class="minor">Одна бесплатная попытка в день</p><button class="btn outline" id="back-1">Назад в бот</button></section><section id="reading-screen" class="hidden"><div class="panel"><p class="tag">Твоя карта года</p><div class="result-card-frame" id="card-frame"><img id="card-image" class="result-card" alt="Карта Таро"/><div id="card-image-status" class="card-image-status hidden" role="status" aria-live="polite"><p id="card-image-message">Карта загружается…</p><button type="button" class="btn outline hidden" id="card-image-retry">Загрузить изображение</button></div></div><h2 id="card-name" class="result-title"></h2><p id="sphere-name" class="result-sphere"></p><div id="reading" class="reading"></div></div><div class="panel"><h2 class="result-title">А что ждёт тебя в остальных сферах?</h2><p class="subtitle">Полный готовый прогноз «Колесо года — 2027» по девяти сферам жизни в PDF.</p><h2 class="result-title gold">1 999 ₽</h2><button class="btn" id="offer">Оплатить расклад</button></div><button class="btn outline back" id="back-2">Назад в бот</button></section><section id="limit-screen" class="hidden"><div class="panel limit-notice"><p class="limit-moon" aria-hidden="true">☽</p><h2 class="result-title gold">На сегодня попытки закончились…</h2><p class="subtitle">Новое предсказание будет доступно завтра.</p></div><div class="panel"><h2 class="result-title">Хочешь узнать, что ждёт тебя в 2027 году?</h2><p class="subtitle">Полный готовый прогноз «Колесо года — 2027» по девяти сферам жизни в PDF.</p><h2 class="result-title gold">1 999 ₽</h2><button class="btn" id="limit-offer">Оплатить расклад</button></div><button class="btn outline back" id="back-limit">Назад в бот</button></section><section id="boxes-screen" class="hidden"><div class="panel"><p class="tag">После подтверждённой оплаты</p><h2 class="result-title gold">Выбери свою коробочку</h2><p class="subtitle">Внутри каждой — один из трёх заранее подготовленных общих прогнозов на 2027 год. Это не индивидуальный расклад.</p><img class="box-art" src="assets/boxes.webp" alt="Три волшебные коробочки"/><div class="box-grid" id="box-grid"></div><div id="box-choice-message" class="notice hidden"></div></div><button class="btn outline back" id="back-3">Назад в бот</button></section></main><script src="https://telegram.org/js/telegram-web-app.js"></script><script>
 const tg=window.Telegram?.WebApp;try{tg?.ready();tg?.expand()}catch(e){}
+try{tg?.setHeaderColor?.('#dfebf4');tg?.setBackgroundColor?.('#dfebf4');tg?.setBottomBarColor?.('#dfebf4')}catch(e){}
 const cards=[
   {
     "name": "Сила",
@@ -188,40 +72,27 @@ const cards=[
   }
 ];
 const $=id=>document.getElementById(id);const screens=['wheel-screen','reading-screen','boxes-screen','limit-screen'];function show(id){for(const s of screens)$(s).classList.toggle('hidden',s!==id);$('subtitle').classList.toggle('hidden',id==='limit-screen');scrollTo({top:0,behavior:'smooth'})}
+
 const wheel=$('wheel');
 const NS='http://www.w3.org/2000/svg';
 function svgEl(tag,attrs,parent){const el=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);parent?.appendChild(el);return el}
 const svg=svgEl('svg',{viewBox:'0 0 400 400',class:'wheel-svg','aria-hidden':'true'},wheel);
 const defs=svgEl('defs',{},svg);
-const pearl=svgEl('filter',{id:'pearl',x:'-10%',y:'-10%',width:'120%',height:'120%'},defs);
-svgEl('feTurbulence',{type:'fractalNoise',baseFrequency:'.025 .045',numOctaves:'3',seed:'11',result:'grain'},pearl);
-svgEl('feColorMatrix',{in:'grain',type:'saturate',values:'0',result:'gray'},pearl);
-svgEl('feComponentTransfer',{in:'gray',result:'frost'},pearl);
-const ring=svgEl('linearGradient',{id:'metal-ring',x1:'0%',y1:'0%',x2:'100%',y2:'95%'},defs);
-for(const [offset,color] of [['0%','#e8f1fb'],['11%','#ffffff'],['24%','#748da3'],['38%','#f6fdff'],['52%','#b6c9d8'],['68%','#fff7e6'],['80%','#708ba4'],['94%','#ffffff'],['100%','#91a8b9']])svgEl('stop',{offset,'stop-color':color},ring);
+for(const name of ['pearl-blue','pearl-silver','velvet-wine']){const pattern=svgEl('pattern',{id:name,patternUnits:'userSpaceOnUse',width:400,height:400},defs);svgEl('image',{href:'assets/'+name+'.webp',x:0,y:0,width:400,height:400,preserveAspectRatio:'xMidYMid slice'},pattern)}
+const ring=svgEl('linearGradient',{id:'metal-ring',x1:'0%',y1:'0%',x2:'96%',y2:'100%'},defs);
+for(const [offset,color] of [['0%','#ffffff'],['13%','#b9c3d1'],['24%','#6e7d94'],['38%','#f9fdff'],['52%','#a8b5c8'],['65%','#fff6e7'],['79%','#7c8b9e'],['91%','#fff'],['100%','#a7b6c7']])svgEl('stop',{offset,'stop-color':color},ring);
+const glaze=svgEl('radialGradient',{id:'glaze',cx:'27%',cy:'18%',r:'85%'},defs);
+for(const [offset,color,opacity] of [['0%','#fff','.33'],['32%','#fff','.05'],['70%','#13253e','.02'],['100%','#0a1b32','.20']])svgEl('stop',{offset,'stop-color':color,'stop-opacity':opacity},glaze);
 const glint=svgEl('linearGradient',{id:'glint',x1:'0%',y1:'0%',x2:'100%',y2:'100%'},defs);
-for(const [offset,color,opacity] of [['0%','#fff','0'],['34%','#fff','.02'],['47%','#fff','.32'],['52%','#fff','.52'],['61%','#fff','.03'],['100%','#fff','0']])svgEl('stop',{offset,'stop-color':color,'stop-opacity':opacity},glint);
-const glaze=svgEl('radialGradient',{id:'glaze',cx:'32%',cy:'17%',r:'83%'},defs);
-for(const [offset,color,opacity] of [['0%','#ffffff','.38'],['35%','#ffffff','.08'],['70%','#a8bbce','.03'],['100%','#1c3350','.19']])svgEl('stop',{offset,'stop-color':color,'stop-opacity':opacity},glaze);
-const bevel=svgEl('linearGradient',{id:'bevel',x1:'0',y1:'0',x2:'.7',y2:'1'},defs);
-for(const [offset,color] of [['0%','#ffffff'],['25%','#aec4d1'],['50%','#839dad'],['78%','#edf7fd'],['100%','#9db5c2']])svgEl('stop',{offset,'stop-color':color},bevel);
-const colors=['#a7d0eb','#850e36','#b5d8ef','#e8edf5','#8dbce0','#9b1b46','#e3e9f2','#7c1538','#bbd8ed'];
+for(const [offset,opacity] of [['0%','0'],['39%','0'],['46%','.14'],['50%','.27'],['57%','0'],['100%','0']])svgEl('stop',{offset,'stop-color':'#fff','stop-opacity':opacity},glint);
 const labels=[['Личностный','рост'],['Личная','жизнь'],['Работа','и карьера'],['Финансы'],['Здоровье','и энергия'],['Семья','и дом'],['Друзья','и окружение'],['Отдых и','удовольствие'],['Главный','урок года']];
+const materials=['pearl-silver','velvet-wine','pearl-blue','pearl-silver','pearl-blue','velvet-wine','pearl-silver','pearl-silver','pearl-blue'];
 const point=(r,a)=>[200+r*Math.cos(a*Math.PI/180),200+r*Math.sin(a*Math.PI/180)];
-const silverBlueShades=[
- ['#eef8ff','#87b8dd','#507a9b'],['#f3cad5','#951e48','#590c30'],['#ffffff','#bfd9e9','#849fba'],
- ['#ffffff','#dce8f7','#aab8cd'],['#e3f4ff','#7cb4d9','#4e80ab'],['#cd5376','#961b47','#590e32'],
- ['#ffffff','#e0eaf5','#a5b7cc'],['#cc5a7d','#81133b','#4b0829'],['#e8f6ff','#a7cce7','#759cb7']
-];
-silverBlueShades.forEach((shades,i)=>{const g=svgEl('linearGradient',{id:'seg-'+i,x1:'0%',y1:'0%',x2:'83%',y2:'100%'},defs);for(const [offset,color] of [['0%',shades[0]],['48%',shades[1]],['100%',shades[2]]])svgEl('stop',{offset,'stop-color':color},g)});
-cards.forEach((v,i)=>{const a=i*40-90,b=a+40,p=point(192,a),q=point(192,b);svgEl('path',{d:`M200 200 L${p[0]} ${p[1]} A192 192 0 0 1 ${q[0]} ${q[1]} Z`,fill:'url(#seg-'+i+')',stroke:'#f4e8d9','stroke-width':'1.8'},svg)});
-svgEl('circle',{cx:200,cy:200,r:192,fill:'url(#glaze)',stroke:'url(#metal-ring)','stroke-width':8},svg);
-svgEl('circle',{cx:200,cy:200,r:183.5,fill:'none',stroke:'#f9ead9','stroke-width':1.9},svg);
-svgEl('circle',{cx:200,cy:200,r:177,fill:'none',stroke:'#ffffffaa','stroke-width':1.1},svg);
-svgEl('circle',{cx:200,cy:200,r:191,fill:'url(#glint)',stroke:'none'},svg);
-for(let i=0;i<9;i++){let a=(i*40-90)*Math.PI/180;let x=200+192*Math.cos(a),y=200+192*Math.sin(a);svgEl('circle',{cx:x,cy:y,r:2.2,fill:'#fff6e8','fill-opacity':'.85'},svg)}
-
-cards.forEach((v,i)=>{const angle=i*40-70,[x,y]=point(128,angle),lines=labels[i],rotation=angle>90?angle-180:angle;const text=svgEl('text',{x,y,class:[1,5,7].includes(i)?'wheel-label wheel-label--light':'wheel-label',transform:`rotate(${rotation} ${x} ${y})`},svg);lines.forEach((line,j)=>{const t=svgEl('tspan',{x,y:y+(j-(lines.length-1)/2)*19},text);t.textContent=line})});
+cards.forEach((v,i)=>{const a=i*40-90,b=a+40,p=point(192,a),q=point(192,b),d=`M200 200 L${p[0]} ${p[1]} A192 192 0 0 1 ${q[0]} ${q[1]} Z`;svgEl('path',{d,fill:'url(#'+materials[i]+')',stroke:'#d5b889','stroke-width':1.5},svg);if(i===7)svgEl('path',{d,fill:'#a74b6a','fill-opacity':'.17'},svg)});
+svgEl('circle',{cx:200,cy:200,r:192,fill:'url(#glaze)',stroke:'url(#metal-ring)','stroke-width':9},svg);
+svgEl('circle',{cx:200,cy:200,r:186.5,fill:'none',stroke:'#f9eddb','stroke-width':1.3},svg);
+svgEl('circle',{cx:200,cy:200,r:190,fill:'url(#glint)',stroke:'none'},svg);
+cards.forEach((v,i)=>{const angle=i*40-70,[x,y]=point(128,angle),lines=labels[i],rotation=angle>90?angle-180:angle;const text=svgEl('text',{x,y,class:[1,5].includes(i)?'wheel-label wheel-label--light':'wheel-label',transform:`rotate(${rotation} ${x} ${y})`},svg);lines.forEach((line,j)=>{const t=svgEl('tspan',{x,y:y+(j-(lines.length-1)/2)*18},text);t.textContent=line})});
 
 function dayKey(){const d=new Date();return `${d.getFullYear()}-${d.getMonth()+1}-${d.getDate()}`}
 const cardImages=[1,3,2,4,5,6,7,8,9];
@@ -321,9 +192,10 @@ window.addEventListener('pageshow',event=>{if(event.persisted&&mode!=='boxes'&&u
 window.addEventListener('storage',event=>{if(event.key==='olga-wheel-last'&&mode!=='boxes'&&usedToday())show('limit-screen')});
 
 const scene=$('winter-scene');
-for(let i=0;i<42;i++){const flake=document.createElement('span');flake.className='snowflake';flake.style.cssText=`--x:${(i*37.7)%100}%;--size:${2+i%4}px;--opacity:${.22+(i%5)*.11};--duration:${11+i%13}s;--delay:-${(i*2.7)%24}s;--drift:${-25+(i%7)*11}px`;scene.appendChild(flake)}
-for(let i=0;i<32;i++){const star=document.createElement('span');star.className='sky-star';star.textContent=i%3?'✦':'✧';star.style.cssText=`--x:${(i*31.3+3)%98}%;--y:${(i*19.7+2)%96}%;--size:${7+i%5*3}px;--duration:${2.8+i%6*.65}s;--delay:-${i%9}s`;scene.appendChild(star)}
+for(let i=0;i<24;i++){const flake=document.createElement('span');flake.className='snowflake';flake.style.cssText=`--x:${(i*37.7)%100}%;--size:${2+i%4}px;--opacity:${.22+(i%5)*.11};--duration:${11+i%13}s;--delay:-${(i*2.7)%24}s;--drift:${-25+(i%7)*11}px`;scene.appendChild(flake)}
+for(let i=0;i<16;i++){const star=document.createElement('span');star.className='sky-star';star.textContent=i%3?'✦':'✧';star.style.cssText=`--x:${(i*31.3+3)%98}%;--y:${(i*19.7+2)%96}%;--size:${7+i%5*3}px;--duration:${2.8+i%6*.65}s;--delay:-${i%9}s`;scene.appendChild(star)}
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('scene-paused',document.hidden));
 
 </script></body></html>
+
 
