@@ -22,53 +22,11 @@ main>.tag:after{content:'✧';display:block;width:76%;margin:9px auto 0;color:#b
 @media(max-width:340px){main{padding-left:16px;padding-right:16px}.title{font-size:33px}.minor{font-size:11px}.minor:before,.minor:after{width:10px;margin:0 4px}.wheel-holder{margin-top:22px;margin-bottom:22px}.panel{padding:18px 14px}.reading{font-size:15px}.box-choice img{height:120px}}
 @media(prefers-reduced-motion:reduce){.snowflake{display:none}.sky-star,.wheel-sparkle,.wheel-holder:after{animation:none}.sky-star{opacity:.35}.wheel{transition-duration:.1s}html{scroll-behavior:auto}}
 
-/* Secure post-purchase gift picking */
-.boxes-panel{border-color:#ceb5c1;text-align:center}
-.boxes-panel .box-art{width:100%;max-height:240px;object-fit:cover;object-position:center;border-radius:14px;box-shadow:0 8px 22px #6c274232}
-.box-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.box-choice{border:1px solid #cbaab5;border-radius:12px;box-shadow:0 6px 14px #52143120;background:linear-gradient(#fff,#f4ecf0);color:#73243e;min-width:0}
-.box-choice img{width:100%;height:124px;object-fit:cover;object-position:center;border-radius:9px}
-.box-choice span{font-size:.77rem;line-height:1.35}
-.box-choice.chosen{border:2px solid #831b3f;box-shadow:0 0 0 3px #a86c8230,0 12px 24px #77183f30}
-.box-choice:disabled{cursor:default}
-.box-choice.chosen img{animation:giftLift 550ms ease-out both}
-@keyframes giftLift{0%{transform:scale(.94)}55%{transform:scale(1.08)}100%{transform:scale(1)}}
-@media(max-width:375px){.box-choice img{height:108px}.box-choice span{font-size:.69rem}}
-@media(prefers-reduced-motion:reduce){.box-choice.chosen img{animation:none}}
-
-/* Paid gift ceremony: separate mood from winter wheel, editorial silver & satin. */
-body.boxes-mode{background:#e0edf8 url("assets/boxes-stage.svg") center top / 100% auto fixed no-repeat!important}
-body.boxes-mode::before,body.boxes-mode .winter-scene,body.boxes-mode .theatre-curtain{display:none!important}
-body.boxes-mode main{max-width:700px;padding:12px 16px max(65px,env(safe-area-inset-bottom));position:relative}
-body.boxes-mode main>.tag,body.boxes-mode main>.title,body.boxes-mode main>.subtitle{display:none!important}
-body.boxes-mode #boxes-screen{display:flex;flex-direction:column;align-items:center;gap:16px;padding-top:24px}
-body.boxes-mode #boxes-screen.hidden{display:none!important}
-.boxes-intro{text-align:center;width:100%;padding:8px 6px 4px}
-.boxes-kicker{font:500 10px/1.6 system-ui,sans-serif;letter-spacing:.25em;color:#394961;margin:4px 0 6px}
-.boxes-divider{font:24px/1 Georgia,serif;color:#b18a54;margin:4px auto 15px;position:relative;width:max-content}
-.boxes-divider:before,.boxes-divider:after{content:'';position:absolute;top:50%;width:85px;height:1px;background:linear-gradient(90deg,transparent,#bc9b70)}
-.boxes-divider:before{right:34px}
-.boxes-divider:after{left:34px;transform:rotate(180deg)}
-.boxes-heading{font:500 clamp(35px,8vw,57px)/1.05 Georgia,'Times New Roman',serif;color:#780c2e;letter-spacing:-.03em;margin:0 auto 12px;text-shadow:0 3px 17px #fff}
-.boxes-lead{font:italic 21px/1.28 Georgia,serif;color:#1d2e46;margin:10px auto;max-width:360px}
-.boxes-description{font:15px/1.52 system-ui,sans-serif;color:#49566b;max-width:350px;margin:12px auto 0}
-.boxes-display{width:100%;text-align:center;padding:6px 0}
-body.boxes-mode #box-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:6px 0 20px}
-body.boxes-mode #box-grid.hidden{display:none!important}
-body.boxes-mode .box-choice{display:flex;align-items:center;flex-direction:column;justify-content:flex-end;padding:0 0 11px;background:transparent;border:1px solid transparent;box-shadow:none;border-radius:20px;color:#701131;overflow:visible;min-width:0;transition:transform .18s ease,filter .18s ease}
-body.boxes-mode .box-choice img{width:100%;height:auto;aspect-ratio:11/15;object-fit:contain;display:block;filter:drop-shadow(0 11px 12px #4f173733);border-radius:0}
-body.boxes-mode .box-choice span{font:600 clamp(10px,2.8vw,14px)/1.4 Georgia,serif;padding:2px 3px 6px;white-space:nowrap}
-body.boxes-mode .box-choice:not(:disabled):active{transform:translateY(-7px) scale(1.035)}
-body.boxes-mode .box-choice.chosen{border-color:#ad6179;background:#ffffff6b;box-shadow:0 0 0 2px #fff7}
-body.boxes-mode .box-choice:not(.chosen).hidden{display:none!important}
-body.boxes-mode .box-choice:disabled{opacity:1;filter:none;cursor:default}
-body.boxes-mode .notice{font:13px/1.5 system-ui,sans-serif;background:#ffffffcb;color:#5d4353;border-color:#d6bdc2;border-radius:12px;max-width:490px;margin:5px auto 16px;padding:10px 13px}
-body.boxes-mode .notice.hidden{display:none!important}
-body.boxes-mode #back-3{margin:0 auto 16px;max-width:470px;background:#ffffffd6;border:1.5px solid #9b4c65;color:#711335}
-body.boxes-mode #box-retry{margin:14px auto}
-@media(max-width:370px){body.boxes-mode main{padding-left:10px;padding-right:10px}.boxes-heading{font-size:34px}.boxes-lead{font-size:18px}}
-@media(min-width:600px){body.boxes-mode #box-grid{gap:18px}.box-choice span{font-size:16px}}
-</style></head><body><div class="winter-scene" id="winter-scene" aria-hidden="true"></div><div class="theatre-curtain left" aria-hidden="true"></div><div class="theatre-curtain right" aria-hidden="true"></div><main><p class="tag">Ольга Синицина · Таро</p><h1 class="title">Колесо года<br/><span class="gold">2027</span></h1><p class="subtitle" id="subtitle">Девять сфер жизни. Один знак, который откроется тебе сегодня.</p><section id="wheel-screen"><div class="wheel-holder" id="wheel-trigger" role="button" tabindex="0" aria-label="Открыть предсказание касанием колеса" aria-disabled="false"><div class="pointer">◆</div><div class="wheel" id="wheel" role="img" aria-label="Колесо с девятью сферами жизни"></div><div class="wheel-hub" aria-hidden="true">☽</div><span class="wheel-sparkle s1" aria-hidden="true">✦</span><span class="wheel-sparkle s2" aria-hidden="true">✧</span><span class="wheel-sparkle s3" aria-hidden="true">✦</span></div><button class="btn" id="spin">Открыть предсказание</button><p class="minor">Одна бесплатная попытка в день</p><button class="btn outline" id="back-1">Назад в бот</button></section><section id="reading-screen" class="hidden"><div class="panel"><p class="tag">Твоя карта года</p><div class="result-card-frame" id="card-frame"><img id="card-image" class="result-card" alt="Карта Таро"/><div id="card-image-status" class="card-image-status hidden" role="status" aria-live="polite"><p id="card-image-message">Карта загружается…</p><button type="button" class="btn outline hidden" id="card-image-retry">Загрузить изображение</button></div></div><h2 id="card-name" class="result-title"></h2><p id="sphere-name" class="result-sphere"></p><div id="reading" class="reading"></div></div><div class="panel"><h2 class="result-title">А что ждёт тебя в остальных сферах?</h2><p class="subtitle">Полный готовый прогноз «Колесо года — 2027» по девяти сферам жизни в PDF.</p><h2 class="result-title gold">1 999 ₽</h2><button class="btn" id="offer">Оплатить расклад</button></div><button class="btn outline back" id="back-2">Назад в бот</button></section><section id="limit-screen" class="hidden"><div class="panel limit-notice"><p class="limit-moon" aria-hidden="true">☽</p><h2 class="result-title gold">На сегодня попытки закончились…</h2><p class="subtitle">Новое предсказание будет доступно завтра.</p></div><div class="panel"><h2 class="result-title">Хочешь узнать, что ждёт тебя в 2027 году?</h2><p class="subtitle">Полный готовый прогноз «Колесо года — 2027» по девяти сферам жизни в PDF.</p><h2 class="result-title gold">1 999 ₽</h2><button class="btn" id="limit-offer">Оплатить расклад</button></div><button class="btn outline back" id="back-limit">Назад в бот</button></section><section id="boxes-screen" class="hidden"><div class="boxes-intro"><p class="boxes-kicker">ОЛЬГА СИНИЦИНА · ТАРО</p><div class="boxes-divider" aria-hidden="true">✦</div><h2 class="boxes-heading">Три волшебные<br/>коробочки</h2><p class="boxes-lead">Выбери ту, которая откликается тебе больше всего</p><p class="boxes-description">В каждой — готовый прогноз по девяти сферам жизни на 2027 год.</p></div><div class="boxes-display"><div class="box-grid hidden" id="box-grid"></div><div id="boxes-status" class="notice" role="status" aria-live="polite">Проверяем доступ после оплаты…</div><div id="box-choice-message" class="notice hidden" role="status" aria-live="polite"></div><button class="btn outline back hidden" id="box-retry">Повторить проверку</button></div><button class="btn outline back" id="back-3">Назад в бот</button></section></main><script src="https://telegram.org/js/telegram-web-app.js"></script><script>
+</style><link rel="stylesheet" href="assets/boxes.css"/></head><body><div class="winter-scene" id="winter-scene" aria-hidden="true"></div><div class="theatre-curtain left" aria-hidden="true"></div><div class="theatre-curtain right" aria-hidden="true"></div><main><p class="tag">Ольга Синицина · Таро</p><h1 class="title">Колесо года<br/><span class="gold">2027</span></h1><p class="subtitle" id="subtitle">Девять сфер жизни. Один знак, который откроется тебе сегодня.</p><section id="wheel-screen"><div class="wheel-holder" id="wheel-trigger" role="button" tabindex="0" aria-label="Открыть предсказание касанием колеса" aria-disabled="false"><div class="pointer">◆</div><div class="wheel" id="wheel" role="img" aria-label="Колесо с девятью сферами жизни"></div><div class="wheel-hub" aria-hidden="true">☽</div><span class="wheel-sparkle s1" aria-hidden="true">✦</span><span class="wheel-sparkle s2" aria-hidden="true">✧</span><span class="wheel-sparkle s3" aria-hidden="true">✦</span></div><button class="btn" id="spin">Открыть предсказание</button><p class="minor">Одна бесплатная попытка в день</p><button class="btn outline" id="back-1">Назад в бот</button></section><section id="reading-screen" class="hidden"><div class="panel"><p class="tag">Твоя карта года</p><div class="result-card-frame" id="card-frame"><img id="card-image" class="result-card" alt="Карта Таро"/><div id="card-image-status" class="card-image-status hidden" role="status" aria-live="polite"><p id="card-image-message">Карта загружается…</p><button type="button" class="btn outline hidden" id="card-image-retry">Загрузить изображение</button></div></div><h2 id="card-name" class="result-title"></h2><p id="sphere-name" class="result-sphere"></p><div id="reading" class="reading"></div></div><div class="panel"><h2 class="result-title">А что ждёт тебя в остальных сферах?</h2><p class="subtitle">Полный готовый прогноз «Колесо года — 2027» по девяти сферам жизни в PDF.</p><h2 class="result-title gold">1 999 ₽</h2><button class="btn" id="offer">Оплатить расклад</button></div><button class="btn outline back" id="back-2">Назад в бот</button></section><section id="limit-screen" class="hidden"><div class="panel limit-notice"><p class="limit-moon" aria-hidden="true">☽</p><h2 class="result-title gold">На сегодня попытки закончились…</h2><p class="subtitle">Новое предсказание будет доступно завтра.</p></div><div class="panel"><h2 class="result-title">Хочешь узнать, что ждёт тебя в 2027 году?</h2><p class="subtitle">Полный готовый прогноз «Колесо года — 2027» по девяти сферам жизни в PDF.</p><h2 class="result-title gold">1 999 ₽</h2><button class="btn" id="limit-offer">Оплатить расклад</button></div><button class="btn outline back" id="back-limit">Назад в бот</button></section><section id="boxes-screen" class="hidden">
+<div class="gift-decor" aria-hidden="true"><div class="tinsel-fringe"></div><div class="tinsel-fringe right"></div><div class="tinsel-shimmer"></div><img class="disco-ball" src="assets/disco-ball.webp" alt=""/><div class="disco-light"></div></div>
+<div id="gift-selection"><p class="gift-brand">ОЛЬГА СИНИЦИНА · ТАРО</p><h1 class="gift-title">Три волшебные<br/>коробочки</h1><p class="gift-lead">Твой прогноз на 2027 год<br/>уже ждёт тебя!</p><p class="gift-description">Выбери одну из трёх коробочек и узнай, что приготовил для тебя новый год. ✨</p><div class="gift-stage hidden" id="box-grid"></div><p class="gift-prompt">Доверься интуиции. Одна коробочка — твой прогноз на год.</p></div>
+<div class="gift-result hidden" id="gift-result"><p class="gift-brand">ОЛЬГА СИНИЦИНА · ТАРО</p><h1 class="gift-result-title">Твой прогноз по 9 сферам на 2027 год готов! ✨</h1><img class="forecast-cover" id="forecast-cover" alt="Обложка выбранного прогноза"/><p class="gift-result-copy">Жми кнопку «Открыть разбор», чтобы забрать материал в чате.</p><button type="button" class="btn gift-button" id="open-forecast">Открыть разбор</button></div>
+<p class="gift-status" id="boxes-status" role="status" aria-live="polite">Открываем твой подарок…</p><button type="button" class="btn outline gift-button hidden" id="box-retry">Повторить</button><button type="button" class="btn outline gift-back" id="back-3">Назад в бот</button></section></main><script src="https://telegram.org/js/telegram-web-app.js"></script><script>
 const tg=window.Telegram?.WebApp;try{tg?.ready();tg?.expand()}catch(e){}
 try{tg?.setHeaderColor?.('#dfebf4');tg?.setBackgroundColor?.('#dfebf4');tg?.setBottomBarColor?.('#dfebf4')}catch(e){}
 const cards=[
@@ -195,61 +153,7 @@ wheelTrigger.addEventListener('keydown',event=>{if(event.key==='Enter'||event.ke
 const params=new URLSearchParams(location.search);
 const mode=params.get('mode')||new URLSearchParams(tg?.initDataUnsafe?.start_param||'').get('mode');
 if(mode==='boxes'||mode==='boxes-preview'){document.body.classList.add('boxes-mode');show('boxes-screen')}else if(usedToday()){show('limit-screen')}
-const boxesBase='https://olga-wheel-api.dashamantsova13.workers.dev/boxes';
-let boxBusy=false,chosenBox=null;
-function boxMessage(text,good=false){$('boxes-status').textContent=text;$('boxes-status').classList.toggle('hidden',good)}
-function boxDetails(text){$('box-choice-message').textContent=text;$('box-choice-message').classList.remove('hidden')}
-function lockBoxes(value){document.querySelectorAll('.box-choice').forEach(button=>button.disabled=value)}
-function chooseView(choice,delivered){
- chosenBox=Number(choice);
- document.querySelectorAll('.box-choice').forEach(button=>{const same=Number(button.dataset.box)===chosenBox;button.classList.toggle('chosen',same);button.classList.toggle('hidden',!same);button.disabled=delivered});
- $('box-grid').classList.remove('hidden');
- if(delivered){boxMessage('',true);boxDetails('🎁 Твой прогноз уже отправлен в Telegram-бот! Нажми «Назад в бот» и сохрани документ.');$('box-retry').classList.add('hidden')}
- else{boxMessage('',true);boxDetails('Коробочка № '+chosenBox+' выбрана. Нажми её ещё раз, чтобы повторить отправку файла в бот.')}
-}
-async function boxesPost(path,body){
- const response=await fetch(boxesBase+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),credentials:'omit',redirect:'error'});
- let data={};try{data=await response.json()}catch{}
- if(!response.ok||!data.ok){const error=new Error(data.error||'server');error.status=response.status;throw error}
- return data;
-}
-function boxAccessError(e){
- $('box-grid').classList.add('hidden');$('box-retry').classList.remove('hidden');
- if(e.message==='not-paid')boxMessage('Оплата пока не подтверждена для этого аккаунта. Вернись в бот и проверь, что покупка завершена.');
- else if(e.message==='auth')boxMessage('Открой коробочки именно из Telegram-бота, а не по ссылке в браузере.');
- else boxMessage('Пока не удалось проверить доступ. Попробуй повторить или вернись в бот.');
-}
-async function loadBoxAccess(){
- if(boxBusy)return;
- if(!tg?.initData){boxAccessError(new Error('auth'));return}
- boxBusy=true;$('box-retry').classList.add('hidden');boxMessage('Проверяем оплату и доступ к подарку…');
- try{
-  const status=await boxesPost('/status',{initData:tg.initData});
-  if(status.choice){chooseView(status.choice,!!status.delivered)}
-  else{chosenBox=null;boxMessage('Выбери одну коробочку. После выбора поменять прогноз уже нельзя.');$('box-grid').classList.remove('hidden');$('box-choice-message').classList.add('hidden');document.querySelectorAll('.box-choice').forEach(b=>{b.disabled=false;b.classList.remove('chosen','hidden')})}
- }catch(e){boxAccessError(e)}
- finally{boxBusy=false}
-}
-async function pickBox(i){
- if(boxBusy||chosenBox&&chosenBox!==i)return;
- if(!tg?.initData){boxAccessError(new Error('auth'));return}
- boxBusy=true;lockBoxes(true);boxMessage('Открываем коробочку и отправляем прогноз в бот…');
- try{
-  const data=await boxesPost('/choose',{choice:i,initData:tg.initData});
-  chooseView(data.choice,!!data.delivered);
- }catch(e){
-  if(e.message==='delivery-pending'){chosenBox=i;chooseView(i,false);boxMessage('Выбор сохранён, но файл пока не отправился. Нажми коробочку повторно.');}
-  else{boxAccessError(e)}
- }finally{boxBusy=false;if(chosenBox&&$('box-choice-message').textContent.indexOf('уже отправлен')===-1)lockBoxes(false)}
-}
-for(let i=1;i<=3;i++){
- const btn=document.createElement('button');btn.type='button';btn.className='box-choice';btn.dataset.box=String(i);
- btn.innerHTML=`<img src="assets/velvet-gift-${i}.svg" loading="eager" decoding="async" alt="Бордовая подарочная коробочка ${i}"/><span>Коробочка № ${i}</span>`;
- btn.addEventListener('click',()=>pickBox(i));$('box-grid').appendChild(btn);
-}
-$('box-retry').addEventListener('click',loadBoxAccess);
-if(mode==='boxes')loadBoxAccess();
-if(mode==='boxes-preview'){show('boxes-screen');$('boxes-status').textContent='Предпросмотр оформления. Выдача прогнозов здесь отключена.';$('box-grid').classList.remove('hidden');document.querySelectorAll('.box-choice').forEach(button=>button.disabled=true);}
+if(mode==='boxes'||mode==='boxes-preview'){import('./assets/boxes.js').then(m=>m.initBoxes(tg,mode)).catch(()=>{$('boxes-status').textContent='Пока не удалось открыть подарок. Попробуй снова чуть позже.'})}
 function back(){try{tg?.close?.()}catch(e){}}
 for(const id of ['back-1','back-2','back-3','back-limit'])$(id).addEventListener('click',back);
 const purchaseEndpoint='https://olga-wheel-api.dashamantsova13.workers.dev/purchase';
@@ -300,5 +204,6 @@ for(let i=0;i<16;i++){const star=document.createElement('span');star.className='
 document.addEventListener('visibilitychange',()=>document.body.classList.toggle('scene-paused',document.hidden));
 
 </script></body></html>
+
 
 
