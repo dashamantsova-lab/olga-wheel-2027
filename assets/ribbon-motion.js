@@ -11,9 +11,9 @@ export function ribbonMotion(gift){
  const sourceW=image.naturalWidth,sourceH=image.naturalHeight;
  function draw(ms){
   context.setTransform(ratio,0,0,ratio,0,0);context.clearRect(0,0,size*1.8,size*1.7);context.translate(size*.4,size*.2);
-  const loosen=smooth((ms-400)/1250),slip=smooth((ms-1500)/700);
-  context.globalAlpha=1-smooth((ms-2050)/150);
-  if(ms>=2200)return;
+  const loosen=smooth((ms-350)/1050),slip=smooth((ms-1300)/650);
+  context.globalAlpha=1-smooth((ms-1850)/150);
+  if(ms>=2000)return;
   const width=size*.85,height=width*sourceH/sourceW;
   const point=(u,v)=>({x:size*.03+u*width+(u-.5)*width*.25*loosen+slip*size*.42,
    y:size*.09+v*height*(1-.82*loosen)+size*.09*loosen+Math.sin(u*Math.PI*2-.5+slip*.7)*size*.075*loosen+slip*size*.36});
@@ -37,7 +37,7 @@ export function ribbonMotion(gift){
   context.transform(x[0],y[0],x[1],y[1],x[2],y[2]);context.drawImage(image,0,0);context.restore();
  }
  let frame=0,start;
- function tick(now){start??=now;const ms=now-start;draw(ms);if(ms<2200)frame=requestAnimationFrame(tick)}
+ function tick(now){start??=now;const ms=now-start;draw(ms);if(ms<2000)frame=requestAnimationFrame(tick)}
  draw(0);
  return{draw,start(){frame=requestAnimationFrame(tick)},stop(){cancelAnimationFrame(frame);canvas.remove()}};
 }

@@ -1,7 +1,8 @@
+import {ribbonMotion} from './ribbon-motion.js?v=20261216continuous3';
 // No paid document URLs or credentials in this module. Server is the authority.
 export function initBoxes(tg,mode){
  const el=id=>document.getElementById(id),preview=mode==='boxes-preview',base='https://olga-wheel-api.dashamantsova13.workers.dev/boxes';
- let busy=false,choice=null,accepted=false,previewChoice=null;
+ let busy=false,choice=null,accepted=false,previewChoice=null,previewRibbon=null;
  const buttons=()=>[...document.querySelectorAll('.gift-choice')];
  function message(text){el('boxes-status').textContent=text;el('boxes-status').classList.toggle('hidden',!text)}
  function lock(value){buttons().forEach(b=>b.disabled=value)}
@@ -14,14 +15,20 @@ export function initBoxes(tg,mode){
    const data=await response.json();if(!response.ok||!data.ok)throw Error(data.error||'server');return data;
   }finally{clearTimeout(timer)}
  }
- function showResult(data){
+ function showResult(data,from){
   choice=Number(data.choice);accepted=!!data.accepted;
+  el('box-grid').classList.remove('opening-stage');
   el('gift-selection').classList.add('hidden');el('gift-result').classList.remove('hidden');
   el('forecast-cover').src='assets/forecast-cover-1.webp';el('forecast-cover').alt='Обложка выбранного годового прогноза';
   el('open-forecast').disabled=false;el('open-forecast').textContent='Открыть прогноз';
   el('box-retry').classList.add('hidden');message(accepted?'Запрос уже передан в бот. Нажми «Открыть прогноз», чтобы вернуться в чат.':'');
   if(['sending','uncertain'].includes(data.deliveryState))message('Проверь сообщения в боте. Если файл не пришёл, напиши Ольге — мы поможем получить твой прогноз.');
   window.scrollTo({top:0,behavior:'auto'});
+  if(from&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+   const cover=el('forecast-cover'),to=cover.getBoundingClientRect();
+   const move=cover.animate([{transform:`translate(${from.left-to.left}px,${from.top-to.top}px) scale(${from.width/to.width},${from.height/to.height})`},{transform:'translate(0,0) scale(1)'}],{duration:520,easing:'cubic-bezier(.22,.61,.36,1)',fill:'both'});
+   move.finished.then(()=>move.cancel()).catch(()=>{});
+  }
  }
  function accessError(error){
   el('box-grid').classList.add('hidden');el('box-retry').classList.remove('hidden');
@@ -38,25 +45,34 @@ export function initBoxes(tg,mode){
   }catch(e){accessError(e)}finally{busy=false}
  }
  async function pickBox(i){
-  if(busy||choice)return;busy=true;lock(true);message('');
+  if(busy||choice)return;busy=true;
+  const pressed=buttons().find(b=>Number(b.dataset.box)===i);
+  const startTransform=getComputedStyle(pressed).transform;
+  lock(true);message('');
   try{
    const data=await post('/choose',{choice:i});choice=Number(data.choice);
    const selected=buttons().find(b=>Number(b.dataset.box)===choice);
    selected.querySelector('.gift-emerging-cover').src='assets/forecast-cover-1.webp';
    el('forecast-cover').src='assets/forecast-cover-1.webp';
    await Promise.all([...selected.querySelectorAll('img'),el('forecast-cover')].map(img=>img.decode?.().catch(()=>{})));
-   prepareOpening(selected);
+   prepareOpening(selected,startTransform);
+   const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+   const ribbon=reduced?null:ribbonMotion(selected);
+   await new Promise(requestAnimationFrame);
    el('box-grid').classList.add('opening-stage');selected.classList.add('opening');
    tg?.HapticFeedback?.impactOccurred?.('light');
-   await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?160:3500));
-   showResult(data);
+   ribbon?.start();
+   const cover=selected.querySelector('.gift-emerging-cover');
+   const animation=cover.getAnimations().find(a=>a.animationName==='cover-emerge');
+   try{if(!reduced&&animation)await animation.finished;else await new Promise(resolve=>setTimeout(resolve,reduced?160:3200))}finally{ribbon?.stop()}
+   showResult(data,reduced?null:cover.getBoundingClientRect());
   }catch(e){
    message('Выбор пока не удалось подтвердить. Нажми «Повторить», чтобы проверить сохранённый результат.');el('box-retry').classList.remove('hidden');
   }finally{busy=false}
  }
- function prepareOpening(selected){
+ function prepareOpening(selected,startTransform){
   const grid=el('box-grid');
-  selected.style.setProperty('--gift-start',getComputedStyle(selected).transform==='none'?'translate(0,0)':getComputedStyle(selected).transform);
+  selected.style.setProperty('--gift-start',startTransform&&startTransform!=='none'?startTransform:(getComputedStyle(selected).transform==='none'?'translate(0,0)':getComputedStyle(selected).transform));
   selected.style.setProperty('--gift-x',((grid.clientWidth-selected.offsetWidth)/2-selected.offsetLeft)+'px');
   selected.style.setProperty('--gift-y',(45-selected.offsetTop)+'px');
  }
@@ -80,7 +96,6 @@ export function initBoxes(tg,mode){
  for(let i=1;i<=3;i++){
   const b=document.createElement('button');b.type='button';b.className='gift-choice';b.dataset.box=String(i);b.disabled=true;b.setAttribute('aria-label','Открыть коробочку '+i);
   b.innerHTML='<span class="gift-physical"><img class="gift-base" src="assets/gift-base.webp" alt=""/><span class="gift-glow"></span><img class="gift-emerging-cover" alt=""/><img class="gift-lid" src="assets/gift-lid.webp" alt=""/><img class="gift-bow" src="assets/gift-bow-silver.webp" alt=""/><span class="gift-reflection"><img src="assets/gift-base.webp" alt=""/><img class="ref-bow" src="assets/gift-bow-silver.webp" alt=""/></span></span>';
-  for(const [className,src] of [['gift-bow-untying','gift-bow-untying.webp'],['gift-ribbon-loose','gift-ribbon-loose.webp']]){const ribbon=document.createElement('img');ribbon.src='assets/'+src;ribbon.alt='';ribbon.className=className;ribbon.decoding='async';b.querySelector('.gift-physical').appendChild(ribbon)}
   b.addEventListener('pointerdown',()=>{if(!busy)b.classList.add('pressing')});
   for(const event of ['pointerup','pointerleave','pointercancel'])b.addEventListener(event,()=>b.classList.remove('pressing'));
   b.addEventListener('click',()=>pickBox(i));el('box-grid').appendChild(b);
@@ -89,12 +104,14 @@ export function initBoxes(tg,mode){
  // Preview-only animation scrubber, no server calls or entitlement changes.
  if(preview)window.addEventListener('message',event=>{
   if(event.origin!==new URL(document.baseURI).origin||event.data?.type!=='gift-preview-frame')return;
+  previewRibbon?.stop();
   const ms=Number(event.data.ms);if(![0,600,1200,1800,2300,3000,3500].includes(ms))return;
   if(ms===3500){showResult({choice:1,accepted:false});return}
   el('gift-result').classList.add('hidden');el('gift-selection').classList.remove('hidden');el('box-grid').classList.remove('hidden');
   const b=buttons()[0];b.querySelector('.gift-emerging-cover').src='assets/forecast-cover-1.webp';
   b.classList.remove('opening');b.style.animation='none';prepareOpening(b);b.style.animation='';
   el('box-grid').classList.add('opening-stage');b.classList.add('opening');
+  previewRibbon=ribbonMotion(b);previewRibbon.draw(ms);
   for(const node of [b,...b.querySelectorAll('*')]){node.style.animationPlayState='';node.style.animationDelay='';const delay=parseFloat(getComputedStyle(node).animationDelay)||0;node.style.animationPlayState='paused';node.style.animationDelay=(delay-ms/1000)+'s'}
  });
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)loadAccess()});

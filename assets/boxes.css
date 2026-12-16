@@ -43,29 +43,24 @@ body.boxes-mode .gift-button{min-height:52px;font:400 20px/1.2 Georgia,serif;mar
 body.boxes-mode .gift-back{font:400 17px/1.2 Georgia,serif;min-height:46px;max-width:360px;margin:16px auto 0;background:#f6faffc9}
 body.boxes-mode .gift-result{padding:4px 0 0}
 .gift-result-title{font:400 clamp(26px,7.5vw,35px)/1.13 Georgia,serif;letter-spacing:-.02em;color:#70102e;max-width:390px;margin:0 auto 22px;text-shadow:0 1px 8px white}
-.forecast-cover{display:block;width:auto;max-width:52vw;height:min(38svh,320px);object-fit:contain;margin:0 auto 22px;box-shadow:3px 9px 20px #42314648;border-radius:3px;transform:rotate(-2deg);border:1px solid #d9b98c}
+.forecast-cover{transform-origin:0 0;display:block;width:auto;max-width:52vw;height:min(38svh,320px);object-fit:contain;margin:0 auto 22px;box-shadow:3px 9px 20px #42314648;border-radius:3px;transform:none;border:1px solid #d9b98c}
 .gift-result-copy{font:400 15px/1.6 system-ui,sans-serif;max-width:330px;margin:0 auto 18px;color:#3e4054;text-shadow:0 1px 8px white}
 /* One continuous reveal: settle → loosen → slip → lid → light → guide. */
 .opening-stage .gift-choice:not(.opening){opacity:.08!important;transition:opacity .6s ease;pointer-events:none}
 .opening-stage .gift-choice{pointer-events:none}
 body.boxes-mode .gift-choice.opening{z-index:8;transition:none;animation:gift-select .65s cubic-bezier(.22,.61,.36,1) both}
-.opening .gift-bow{animation:bow-loosen .72s .35s ease-in-out both}
-.opening .gift-bow-untying{animation:bow-untying .9s .74s ease-in-out both}
-.opening .gift-ribbon-loose{animation:ribbon-slip .95s 1.35s cubic-bezier(.4,0,.2,1) both}
-.opening .gift-lid{animation:lid-open .95s 1.8s cubic-bezier(.4,0,.2,1) both}
-.opening .gift-glow{animation:gift-glow 1.5s 1.85s ease-in-out both}
-.opening .gift-emerging-cover{animation:cover-emerge 1.05s 2.25s cubic-bezier(.22,.61,.36,1) both;will-change:transform,opacity}
+.opening .gift-bow{visibility:hidden}
+.gift-ribbon-motion{position:absolute;left:-40%;top:-20%;width:180%;height:170%;z-index:6;pointer-events:none;transform:translateZ(0)}
+.opening .gift-lid{animation:lid-open .85s 1.95s cubic-bezier(.4,0,.2,1) both}
+.opening .gift-glow{animation:gift-glow 1.3s 1.95s ease-in-out both}
+.opening .gift-emerging-cover{animation:cover-emerge .85s 2.4s cubic-bezier(.22,.61,.36,1) both;will-change:transform,opacity}
 .opening .gift-reflection{opacity:0;transition:opacity .7s ease}
-.opening .gift-physical{animation:reveal-finish .2s 3.3s ease-in both}
-.gift-result:not(.hidden){animation:result-arrive .4s ease-out both}
+.opening .gift-physical{will-change:transform}
+.gift-result:not(.hidden)>:not(.forecast-cover){animation:result-arrive .4s .12s ease-out both}
 @keyframes gift-select{from{transform:var(--gift-start,translate(0,0))}to{transform:translate(var(--gift-x,0px),var(--gift-y,-12px)) scale(1.22)}}
-@keyframes bow-loosen{0%,55%{opacity:1;transform:scale(1)}70%{opacity:1;transform:translateY(1%) scale(1.04,.97)}100%{opacity:0;transform:translateY(3%) scale(1.08,.92)}}
-@keyframes bow-untying{0%{opacity:0;transform:scale(.94,1.02)}30%,70%{opacity:1;transform:scale(1)}100%{opacity:0;transform:translate(1%,5%) scale(1.04,.96)}}
-@keyframes ribbon-slip{0%{opacity:0;transform:translate(0,-3%) scale(.96,.98) rotate(-2deg)}35%{opacity:1;transform:translate(0,0) scale(1) rotate(0deg)}58%{opacity:1;transform:translate(5%,8%) rotate(3deg)}85%{opacity:.65;transform:translate(22%,30%) rotate(9deg)}100%{opacity:0;transform:translate(38%,48%) rotate(14deg)}}
 @keyframes lid-open{0%{transform:translate(0,0) rotate(0);opacity:1}45%{transform:translate(-2%,-28%) rotate(-5deg);opacity:1}75%{opacity:.9}100%{transform:translate(-9%,-76%) rotate(-13deg);opacity:0}}
 @keyframes gift-glow{0%{opacity:0;transform:scale(.6)}40%{opacity:.85;transform:scale(1.15)}75%{opacity:1;transform:scale(1.5)}100%{opacity:.65;transform:scale(1.65)}}
 @keyframes cover-emerge{0%{opacity:0;transform:translateY(30%) scale(.72)}25%{opacity:1}100%{opacity:1;transform:translateY(-35%) scale(1.35)}}
-@keyframes reveal-finish{to{opacity:0;transform:translateY(-4px)}}
 @keyframes result-arrive{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes disco-sway{0%,100%{transform:rotate(-5deg) rotateY(-8deg)}50%{transform:rotate(5deg) rotateY(12deg)}}
 @keyframes tinsel-shine{0%,100%{background-position:-100% 0;opacity:.15}50%{background-position:100% 0;opacity:.4}}
@@ -79,3 +74,12 @@ body.boxes-mode .gift-choice.opening{z-index:8;transition:none;animation:gift-se
 
 /* Inactive reveal layers must not widen the mobile viewport. */
 body.boxes-mode .gift-choice:not(.opening) .gift-bow-untying,body.boxes-mode .gift-choice:not(.opening) .gift-ribbon-loose,body.boxes-mode .gift-choice:not(.opening) .gift-emerging-cover{display:none}
+
+body.boxes-mode:has(.opening-stage) .disco-ball,body.boxes-mode:has(.opening-stage) .tinsel-shimmer,body.boxes-mode:has(.opening-stage) .tinsel-fringe,body.boxes-mode:has(.opening-stage) .disco-light{animation-play-state:paused}
+.opening .gift-physical{filter:none}
+@media(prefers-reduced-motion:reduce){.gift-result:not(.hidden)>:not(.forecast-cover){animation:none!important}}
+
+.gift-physical{filter:none}
+.gift-base{filter:drop-shadow(0 12px 8px #4c37584d)}
+
+body.boxes-mode{overflow-x:hidden}
