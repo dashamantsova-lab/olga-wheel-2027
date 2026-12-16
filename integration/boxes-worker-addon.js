@@ -1,4 +1,4 @@
-/** Paid gift selection + one-time LeadConverter randomizer dispatch.
+/** Telegram gift selection + one-time LeadConverter randomizer dispatch.
  * Reuses PURCHASE_DB, TELEGRAM_BOT_TOKEN, LEADCONVERTER_API_TOKEN, LC_CHANNEL_ID.
  * No R2, no uploaded documents, no /start. LC owns all PDF messages and branches.
  * Stage 6755721 was read from the actual existing randomizer in funnel 293446.
@@ -18,7 +18,7 @@ async function boxBody(request){
 }
 function boxPublic(row,dispatch){
  const accepted=dispatch?.status==='accepted'||row.delivery_state==='delivered';
- return {ok:true,paid:true,choice:row.choice,accepted,status:accepted?'accepted':dispatch?.status||'ready',deliveryState:accepted?'accepted':dispatch?.status||'ready',cover:row.choice?'assets/forecast-cover-1.webp':null};
+ return {ok:true,access:true,choice:row.choice,accepted,status:accepted?'accepted':dispatch?.status||'ready',deliveryState:accepted?'accepted':dispatch?.status||'ready',cover:row.choice?'assets/forecast-cover-1.webp':null};
 }
 export async function handleBoxes(request,env){
  const path=new URL(request.url).pathname,origin=request.headers.get('Origin');
@@ -41,8 +41,11 @@ export async function handleBoxes(request,env){
   if(!['/boxes/status','/boxes/choose','/boxes/deliver'].includes(path))return boxReply({ok:false,error:'not-found'},404);
   if(origin!==BOX_ORIGIN)return boxReply({ok:false,error:'origin'},403);
   let auth;try{auth=await validateInitData(body.initData,env.TELEGRAM_BOT_TOKEN)}catch{return boxReply({ok:false,error:'auth'},401)}
-  const id=auth.userId;let row=await db.prepare('SELECT * FROM box_orders WHERE telegram_id=?').bind(id).first();
-  if(!row)return boxReply({ok:false,error:'not-paid'},403);
+  const id=auth.userId;
+  // Owner-requested policy: LC owns the payment gate. No payment claim is inferred here.
+  // A valid Telegram identity may initialize its own persistent choice/dispatch state.
+  await db.prepare('INSERT OR IGNORE INTO box_orders (telegram_id,created_at) VALUES (?,?)').bind(id,now).run();
+  let row=await db.prepare('SELECT * FROM box_orders WHERE telegram_id=?').bind(id).first();
   if(!env.LEADCONVERTER_API_TOKEN||!/^\d+$/.test(env.LC_CHANNEL_ID||''))return boxReply({ok:false,error:'not-configured'},503);
   let previous=await db.prepare('SELECT * FROM box_dispatch_requests WHERE telegram_id=?').bind(id).first();
   if(path==='/boxes/status')return boxReply(boxPublic(row,previous));
