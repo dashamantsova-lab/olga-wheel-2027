@@ -76,3 +76,6 @@ body.boxes-mode .gift-choice.opening{z-index:8;transition:none;animation:gift-se
 @media(prefers-reduced-motion:reduce){.opening .gift-bow-untying,.opening .gift-ribbon-loose{animation:none!important}}
 
 @media(prefers-reduced-motion:reduce){.opening .gift-physical,.gift-result:not(.hidden){animation:none!important}}
+
+/* Inactive reveal layers must not widen the mobile viewport. */
+body.boxes-mode .gift-choice:not(.opening) .gift-bow-untying,body.boxes-mode .gift-choice:not(.opening) .gift-ribbon-loose,body.boxes-mode .gift-choice:not(.opening) .gift-emerging-cover{display:none}
