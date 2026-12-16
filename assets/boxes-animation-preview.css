@@ -50,7 +50,7 @@ body.boxes-mode .gift-result{padding:4px 0 0}
 .opening-stage .gift-choice{pointer-events:none}
 body.boxes-mode .gift-choice.opening{z-index:8;transition:none;animation:gift-select .65s cubic-bezier(.22,.61,.36,1) both}
 .opening .gift-bow{visibility:hidden}
-.gift-ribbon-motion{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;transform:translateZ(0)}
+.gift-ribbon-motion{position:absolute;left:-40%;top:-20%;width:180%;height:170%;z-index:6;pointer-events:none;transform:translateZ(0)}
 .opening .gift-lid{animation:lid-open .95s 1.8s cubic-bezier(.4,0,.2,1) both}
 .opening .gift-glow{animation:gift-glow 1.5s 1.85s ease-in-out both}
 .opening .gift-emerging-cover{animation:cover-emerge 1.05s 2.1s cubic-bezier(.22,.61,.36,1) both;will-change:transform,opacity}

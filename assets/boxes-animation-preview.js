@@ -1,4 +1,4 @@
-import {ribbonMotion} from './ribbon-motion.js?v=20261216continuous1';
+import {ribbonMotion} from './ribbon-motion.js?v=20261216continuous2';
 // No paid document URLs or credentials in this module. Server is the authority.
 export function initBoxes(tg,mode){
  const el=id=>document.getElementById(id),preview=mode==='boxes-preview',base='https://olga-wheel-api.dashamantsova13.workers.dev/boxes';

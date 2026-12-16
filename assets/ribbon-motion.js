@@ -4,13 +4,13 @@ export function ribbonMotion(gift){
  const image=gift.querySelector('.gift-bow');
  const canvas=document.createElement('canvas');canvas.className='gift-ribbon-motion';canvas.setAttribute('aria-hidden','true');
  const size=gift.offsetWidth,ratio=Math.min(window.devicePixelRatio||1,2);
- canvas.width=Math.ceil(size*ratio);canvas.height=Math.ceil(size*ratio);
+ canvas.width=Math.ceil(size*1.8*ratio);canvas.height=Math.ceil(size*1.7*ratio);
  const context=canvas.getContext('2d',{alpha:true});
  if(!context)return{draw(){},stop(){}};
  gift.querySelector('.gift-physical').appendChild(canvas);
  const sourceW=image.naturalWidth,sourceH=image.naturalHeight;
  function draw(ms){
-  context.setTransform(ratio,0,0,ratio,0,0);context.clearRect(0,0,size,size);
+  context.setTransform(ratio,0,0,ratio,0,0);context.clearRect(0,0,size*1.8,size*1.7);context.translate(size*.4,size*.2);
   const loosen=smooth((ms-400)/1250),slip=smooth((ms-1500)/700);
   context.globalAlpha=1-smooth((ms-2050)/150);
   if(ms>=2200)return;
@@ -31,7 +31,9 @@ export function ribbonMotion(gift){
    (a[k]*(r.x-q.x)+b[k]*(p.x-r.x)+c[k]*(q.x-p.x))/det,
    (a[k]*(q.x*r.y-r.x*q.y)+b[k]*(r.x*p.y-p.x*r.y)+c[k]*(p.x*q.y-q.x*p.y))/det];
   const x=coefficient('x'),y=coefficient('y');
-  context.save();context.beginPath();context.moveTo(a.x,a.y);context.lineTo(b.x,b.y);context.lineTo(c.x,c.y);context.closePath();context.clip();
+  context.save();context.beginPath();const center={x:(a.x+b.x+c.x)/3,y:(a.y+b.y+c.y)/3};
+  const expanded=[a,b,c].map(p=>{const dx=p.x-center.x,dy=p.y-center.y,k=.35/Math.max(1,Math.hypot(dx,dy));return{x:p.x+dx*k,y:p.y+dy*k}});
+  context.moveTo(expanded[0].x,expanded[0].y);context.lineTo(expanded[1].x,expanded[1].y);context.lineTo(expanded[2].x,expanded[2].y);context.closePath();context.clip();
   context.transform(x[0],y[0],x[1],y[1],x[2],y[2]);context.drawImage(image,0,0);context.restore();
  }
  let frame=0,start;
