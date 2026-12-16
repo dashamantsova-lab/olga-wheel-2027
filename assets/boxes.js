@@ -6,7 +6,7 @@ export function initBoxes(tg,mode){
  function message(text){el('boxes-status').textContent=text;el('boxes-status').classList.toggle('hidden',!text)}
  function lock(value){buttons().forEach(b=>b.disabled=value)}
  async function post(path,extra={}){
-  if(preview){if(path==='/choose')previewChoice=extra.choice;return{ok:true,paid:true,choice:previewChoice,accepted:false,deliveryState:'ready'}}
+  if(preview){if(path==='/choose')previewChoice=extra.choice;return{ok:true,access:true,choice:previewChoice,accepted:false,deliveryState:'ready'}}
   if(!tg?.initData)throw Error('auth');
   const control=new AbortController(),timer=setTimeout(()=>control.abort(),30000);
   try{
@@ -26,11 +26,11 @@ export function initBoxes(tg,mode){
  function accessError(error){
   el('box-grid').classList.add('hidden');el('box-retry').classList.remove('hidden');
   if(error.message==='auth')message('Открой подарок по кнопке в Telegram-боте.');
-  else if(error.message==='not-paid')message('Оплата пока не подтверждена для этого аккаунта. Вернись в бот и проверь покупку.');
   else message('Пока не удалось открыть подарок. Попробуй ещё раз чуть позже или вернись в бот.');
  }
  async function loadAccess(){
-  if(busy)return;busy=true;el('box-retry').classList.add('hidden');message('Открываем твой подарок…');
+  if(busy)return;busy=true;el('box-retry').classList.add('hidden');message('');
+  if(!choice){el('box-grid').classList.remove('hidden');lock(true)}
   try{
    const data=await post('/status');
    if(data.choice)showResult(data);
