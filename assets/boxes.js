@@ -43,9 +43,10 @@ export function initBoxes(tg,mode){
    const data=await post('/choose',{choice:i});choice=Number(data.choice);
    const selected=buttons().find(b=>Number(b.dataset.box)===choice);
    selected.querySelector('.gift-emerging-cover').src='assets/forecast-cover-1.webp';
+   await Promise.all([...selected.querySelectorAll('.gift-bow-untying,.gift-ribbon-loose,.gift-emerging-cover')].map(img=>img.decode?.().catch(()=>{})));
    el('box-grid').classList.add('opening-stage');selected.classList.add('opening');
    tg?.HapticFeedback?.impactOccurred?.('light');
-   await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?160:2700));
+   await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?160:3000));
    showResult(data);
   }catch(e){
    message('Выбор пока не удалось подтвердить. Нажми «Повторить», чтобы проверить сохранённый результат.');el('box-retry').classList.remove('hidden');
@@ -71,7 +72,7 @@ export function initBoxes(tg,mode){
  for(let i=1;i<=3;i++){
   const b=document.createElement('button');b.type='button';b.className='gift-choice';b.dataset.box=String(i);b.disabled=true;b.setAttribute('aria-label','Открыть коробочку '+i);
   b.innerHTML='<span class="gift-physical"><img class="gift-base" src="assets/gift-base.webp" alt=""/><span class="gift-glow"></span><img class="gift-emerging-cover" alt=""/><img class="gift-lid" src="assets/gift-lid.webp" alt=""/><img class="gift-bow" src="assets/gift-bow-silver.webp" alt=""/><span class="gift-reflection"><img src="assets/gift-base.webp" alt=""/><img class="ref-bow" src="assets/gift-bow-silver.webp" alt=""/></span></span>';
-  for(const side of ['left','right']){const ribbon=document.createElement('img');ribbon.src='assets/gift-bow-silver.webp';ribbon.alt='';ribbon.className='gift-bow-'+side;b.querySelector('.gift-physical').appendChild(ribbon)}
+  for(const [className,src] of [['gift-bow-untying','gift-bow-untying.webp'],['gift-ribbon-loose','gift-ribbon-loose.webp']]){const ribbon=document.createElement('img');ribbon.src='assets/'+src;ribbon.alt='';ribbon.className=className;ribbon.decoding='async';b.querySelector('.gift-physical').appendChild(ribbon)}
   b.addEventListener('pointerdown',()=>{if(!busy)b.classList.add('pressing')});
   for(const event of ['pointerup','pointerleave','pointercancel'])b.addEventListener(event,()=>b.classList.remove('pressing'));
   b.addEventListener('click',()=>pickBox(i));el('box-grid').appendChild(b);
@@ -80,8 +81,8 @@ export function initBoxes(tg,mode){
  // Preview-only animation scrubber, no server calls or entitlement changes.
  if(preview)window.addEventListener('message',event=>{
   if(event.origin!==new URL(document.baseURI).origin||event.data?.type!=='gift-preview-frame')return;
-  const ms=Number(event.data.ms);if(![0,600,1200,1800,2300,2700].includes(ms))return;
-  if(ms===2700){showResult({choice:1,accepted:false});return}
+  const ms=Number(event.data.ms);if(![0,600,1200,1800,2300,3000].includes(ms))return;
+  if(ms===3000){showResult({choice:1,accepted:false});return}
   el('gift-result').classList.add('hidden');el('gift-selection').classList.remove('hidden');el('box-grid').classList.remove('hidden');
   const b=buttons()[0];b.querySelector('.gift-emerging-cover').src='assets/forecast-cover-1.webp';
   el('box-grid').classList.add('opening-stage');b.classList.add('opening');
