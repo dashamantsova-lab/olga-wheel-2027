@@ -1,8 +1,7 @@
-import {ribbonMotion} from './ribbon-motion.js?v=20261216continuous3';
 // No paid document URLs or credentials in this module. Server is the authority.
 export function initBoxes(tg,mode){
  const el=id=>document.getElementById(id),preview=mode==='boxes-preview',base='https://olga-wheel-api.dashamantsova13.workers.dev/boxes';
- let busy=false,choice=null,accepted=false,previewChoice=null,previewRibbon=null;
+ let busy=false,choice=null,accepted=false,previewChoice=null;
  const buttons=()=>[...document.querySelectorAll('.gift-choice')];
  function message(text){el('boxes-status').textContent=text;el('boxes-status').classList.toggle('hidden',!text)}
  function lock(value){buttons().forEach(b=>b.disabled=value)}
@@ -55,14 +54,12 @@ export function initBoxes(tg,mode){
    await Promise.all([...selected.querySelectorAll('img'),el('forecast-cover')].map(img=>img.decode?.().catch(()=>{})));
    prepareOpening(selected);
    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-   const ribbon=reduced?null:ribbonMotion(selected);
    await new Promise(requestAnimationFrame);
    el('box-grid').classList.add('opening-stage');selected.classList.add('opening');
    tg?.HapticFeedback?.impactOccurred?.('light');
-   ribbon?.start();
    const cover=selected.querySelector('.gift-emerging-cover');
    const animation=cover.getAnimations().find(a=>a.animationName==='cover-emerge');
-   try{if(!reduced&&animation)await animation.finished;else await new Promise(resolve=>setTimeout(resolve,reduced?160:3200))}finally{ribbon?.stop()}
+   if(!reduced&&animation)await animation.finished;else await new Promise(resolve=>setTimeout(resolve,reduced?160:2200));
    showResult(data,reduced?null:cover.getBoundingClientRect());
   }catch(e){
    message('Выбор пока не удалось подтвердить. Нажми «Повторить», чтобы проверить сохранённый результат.');el('box-retry').classList.remove('hidden');
@@ -93,7 +90,7 @@ export function initBoxes(tg,mode){
  }
  for(let i=1;i<=3;i++){
   const b=document.createElement('button');b.type='button';b.className='gift-choice';b.dataset.box=String(i);b.disabled=true;b.setAttribute('aria-label','Открыть коробочку '+i);
-  b.innerHTML='<span class="gift-physical"><img class="gift-base" src="assets/gift-base.webp" alt=""/><span class="gift-glow"></span><img class="gift-emerging-cover" alt=""/><img class="gift-lid" src="assets/gift-lid.webp" alt=""/><img class="gift-bow" src="assets/gift-bow-silver.webp" alt=""/><span class="gift-reflection"><img src="assets/gift-base.webp" alt=""/><img class="ref-bow" src="assets/gift-bow-silver.webp" alt=""/></span></span>';
+  b.innerHTML='<span class="gift-physical"><img class="gift-base" src="assets/gift-base.webp" alt=""/><span class="gift-glow"></span><img class="gift-emerging-cover" alt=""/><span class="gift-top"><img class="gift-lid" src="assets/gift-lid.webp" alt=""/><img class="gift-bow" src="assets/gift-bow-silver.webp" alt=""/></span><span class="gift-reflection"><img src="assets/gift-base.webp" alt=""/><img class="ref-bow" src="assets/gift-bow-silver.webp" alt=""/></span></span>';
   b.addEventListener('pointerdown',()=>{if(!busy)b.classList.add('pressing')});
   for(const event of ['pointerup','pointerleave','pointercancel'])b.addEventListener(event,()=>b.classList.remove('pressing'));
   b.addEventListener('click',()=>pickBox(i));el('box-grid').appendChild(b);
@@ -102,14 +99,12 @@ export function initBoxes(tg,mode){
  // Preview-only animation scrubber, no server calls or entitlement changes.
  if(preview)window.addEventListener('message',event=>{
   if(event.origin!==new URL(document.baseURI).origin||event.data?.type!=='gift-preview-frame')return;
-  previewRibbon?.stop();
   const ms=Number(event.data.ms);if(![0,600,1200,1800,2300,3000,3500].includes(ms))return;
   if(ms===3500){showResult({choice:1,accepted:false});return}
   el('gift-result').classList.add('hidden');el('gift-selection').classList.remove('hidden');el('box-grid').classList.remove('hidden');
   const b=buttons()[0];b.querySelector('.gift-emerging-cover').src='assets/forecast-cover-1.webp';
   b.classList.remove('opening');b.style.animation='none';prepareOpening(b);b.style.animation='';
   el('box-grid').classList.add('opening-stage');b.classList.add('opening');
-  previewRibbon=ribbonMotion(b);previewRibbon.draw(ms);
   for(const node of [b,...b.querySelectorAll('*')]){node.style.animationPlayState='';node.style.animationDelay='';const delay=parseFloat(getComputedStyle(node).animationDelay)||0;node.style.animationPlayState='paused';node.style.animationDelay=(delay-ms/1000)+'s'}
  });
  document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!busy)loadAccess()});
