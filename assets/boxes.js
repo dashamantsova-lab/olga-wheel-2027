@@ -43,14 +43,22 @@ export function initBoxes(tg,mode){
    const data=await post('/choose',{choice:i});choice=Number(data.choice);
    const selected=buttons().find(b=>Number(b.dataset.box)===choice);
    selected.querySelector('.gift-emerging-cover').src='assets/forecast-cover-1.webp';
-   await Promise.all([...selected.querySelectorAll('.gift-bow-untying,.gift-ribbon-loose,.gift-emerging-cover')].map(img=>img.decode?.().catch(()=>{})));
+   el('forecast-cover').src='assets/forecast-cover-1.webp';
+   await Promise.all([...selected.querySelectorAll('img'),el('forecast-cover')].map(img=>img.decode?.().catch(()=>{})));
+   prepareOpening(selected);
    el('box-grid').classList.add('opening-stage');selected.classList.add('opening');
    tg?.HapticFeedback?.impactOccurred?.('light');
-   await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?160:3000));
+   await new Promise(resolve=>setTimeout(resolve,matchMedia('(prefers-reduced-motion: reduce)').matches?160:3500));
    showResult(data);
   }catch(e){
    message('Выбор пока не удалось подтвердить. Нажми «Повторить», чтобы проверить сохранённый результат.');el('box-retry').classList.remove('hidden');
   }finally{busy=false}
+ }
+ function prepareOpening(selected){
+  const grid=el('box-grid');
+  selected.style.setProperty('--gift-start',getComputedStyle(selected).transform==='none'?'translate(0,0)':getComputedStyle(selected).transform);
+  selected.style.setProperty('--gift-x',((grid.clientWidth-selected.offsetWidth)/2-selected.offsetLeft)+'px');
+  selected.style.setProperty('--gift-y',(45-selected.offsetTop)+'px');
  }
  async function deliver(){
   if(busy||!choice)return;
@@ -81,10 +89,11 @@ export function initBoxes(tg,mode){
  // Preview-only animation scrubber, no server calls or entitlement changes.
  if(preview)window.addEventListener('message',event=>{
   if(event.origin!==new URL(document.baseURI).origin||event.data?.type!=='gift-preview-frame')return;
-  const ms=Number(event.data.ms);if(![0,600,1200,1800,2300,3000].includes(ms))return;
-  if(ms===3000){showResult({choice:1,accepted:false});return}
+  const ms=Number(event.data.ms);if(![0,600,1200,1800,2300,3000,3500].includes(ms))return;
+  if(ms===3500){showResult({choice:1,accepted:false});return}
   el('gift-result').classList.add('hidden');el('gift-selection').classList.remove('hidden');el('box-grid').classList.remove('hidden');
   const b=buttons()[0];b.querySelector('.gift-emerging-cover').src='assets/forecast-cover-1.webp';
+  b.classList.remove('opening');b.style.animation='none';prepareOpening(b);b.style.animation='';
   el('box-grid').classList.add('opening-stage');b.classList.add('opening');
   for(const node of [b,...b.querySelectorAll('*')]){node.style.animationPlayState='';node.style.animationDelay='';const delay=parseFloat(getComputedStyle(node).animationDelay)||0;node.style.animationPlayState='paused';node.style.animationDelay=(delay-ms/1000)+'s'}
  });
