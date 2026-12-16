@@ -46,8 +46,6 @@ export function initBoxes(tg,mode){
  }
  async function pickBox(i){
   if(busy||choice)return;busy=true;
-  const pressed=buttons().find(b=>Number(b.dataset.box)===i);
-  const startTransform=getComputedStyle(pressed).transform;
   lock(true);message('');
   try{
    const data=await post('/choose',{choice:i});choice=Number(data.choice);
@@ -55,7 +53,7 @@ export function initBoxes(tg,mode){
    selected.querySelector('.gift-emerging-cover').src='assets/forecast-cover-1.webp';
    el('forecast-cover').src='assets/forecast-cover-1.webp';
    await Promise.all([...selected.querySelectorAll('img'),el('forecast-cover')].map(img=>img.decode?.().catch(()=>{})));
-   prepareOpening(selected,startTransform);
+   prepareOpening(selected);
    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
    const ribbon=reduced?null:ribbonMotion(selected);
    await new Promise(requestAnimationFrame);
